@@ -338,11 +338,12 @@ KIN.medicines=new Map(D.map((d,i)=>[d[0],P.filter(p=>p[4]===i)]));
 const words=q=>norm(q).split(/\s+/).filter(Boolean);
 const find=q=>{const w=words(q),f=norm(q).trim();return CAT.filter(p=>w.every(x=>p.hay.includes(x))).map(p=>[p.nm.startsWith(f)||p.codes.some(c=>norm(c[0]).startsWith(f))?0:p.nm.includes(f)?1:w.every(x=>p.nm.includes(x))?2:3,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
 const findMed=q=>{const w=words(q);return P.filter(p=>{const h=norm([p[0],p[1],p[2],D[p[4]][0],'medicines'].join(' '));return w.every(x=>h.includes(x))})};
-const pic=p=>p.img?`<img src="img/${esc(p.img)}" alt="" loading="lazy" decoding="async">`:'Picture to follow';
+const src=f=>/^data:image\//.test(f)?esc(f):'img/'+esc(f); // a file in the img folder, or a picture written into products.js as a data: address
+const pic=p=>p.img?`<img src="${src(p.img)}" alt="" loading="lazy" decoding="async">`:'Picture to follow';
 const card=p=>`<a href="#item-${esc(p.id)}"><span class="pic${p.img?'':' none'}">${pic(p)}</span><b>${esc(p.name)}</b>${p.note?`<small>${esc(p.note)}</small>`:''}${p.codes.length?`<small>${p.codes.length>1?p.codes.length+' codes':esc(p.codes[0][0])}</small>`:''}</a>`;
 const VIAL=(x,y,k,c,a,b)=>`<g transform="translate(${x} ${y}) scale(${k})" style="--c:${c}"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="120" width="120" height="160" fill="url(#liquid)"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="166" font-size="16">${a}</text><text x="26" y="185" font-size="14">${b}</text></g>`;
 const VIALS=`<svg viewBox="0 0 320 290" aria-hidden="true"><ellipse cx="160" cy="277" rx="140" ry="5" fill="#12333b" opacity=".08"/>${VIAL(10,63,.8,'#c39a45','Heparin','5 mL')}${VIAL(214,63,.8,'#9fb9bf','Esmolol','10 mL')}${VIAL(100,8,1,'#3f7682','Propofol','20 mL')}</svg>`;
-const rpic=r=>r[3]?`<img src="img/${r[3]}" alt="" decoding="async">`:VIALS;
+const rpic=r=>r[3]?`<img src="${src(r[3])}" alt="" decoding="async">`:VIALS;
 
 /* ---------- Home and shared ---------- */
 const n={items:CAT.length,products:P.length,countries:sum(G.map(g=>g[1].length)),plants:PL.length,units:sum(PL.map(p=>p[3][2])),dried:P.filter(p=>p[2]==='Freeze-dried vial').length,people:(sum(PL.map(p=>p[4]))+OFFICE).toLocaleString('en-IN'),jobs:J.length};
@@ -388,7 +389,7 @@ $('#p-cat').onchange=e=>{location.hash=`products-${SH.r}${e.target.value}`};
 /* ---------- One product ---------- */
 const item=p=>{const l=KIN[p.range].get(p.cat),i=l.indexOf(p),home=`#products-${p.range}`,cat=home+'-'+slug(p.cat),a=l[(i+l.length-1)%l.length],z=l[(i+1)%l.length],sz=p.codes.some(c=>c[1]),ty=p.codes.some(c=>c[2]);
 put('#item',`<div class="crumbs"><a href="#products">Products</a><a href="${home}">${rname(p.range)}</a><a href="${cat}" data-back>${esc(p.cat)}</a>${l.length>1?`<span class="turn"><a href="#item-${esc(a.id)}" aria-label="Previous: ${esc(a.name)}">Previous</a><a href="#item-${esc(z.id)}" aria-label="Next: ${esc(z.name)}">Next</a></span>`:''}</div>
-<div class="item"><div class="frame pic${p.img?'':' none'}">${p.img?`<img src="img/${esc(p.img)}" alt="${esc(p.name)}">`:'Picture to follow'}</div><div><h1>${esc(p.name).replace(/\S+-\S+/g,'<span class="nb">$&</span>')}</h1>${p.note?`<p class="lead mute">${esc(p.note)}</p>`:''}
+<div class="item"><div class="frame pic${p.img?'':' none'}">${p.img?`<img src="${src(p.img)}" alt="${esc(p.name)}">`:'Picture to follow'}</div><div><h1>${esc(p.name).replace(/\S+-\S+/g,'<span class="nb">$&</span>')}</h1>${p.note?`<p class="lead mute">${esc(p.note)}</p>`:''}
 ${p.codes.length?`<table><thead><tr><th>Catalogue code</th>${sz?'<th>Size</th>':''}${ty?'<th>Type</th>':''}</tr></thead><tbody>${p.codes.map(c=>`<tr><td>${esc(c[0])}</td>${sz?`<td>${esc(c[1]||'')}</td>`:''}${ty?`<td>${esc(c[2]||'')}</td>`:''}</tr>`).join('')}</tbody></table>`:''}
 ${p.specs.length?`<dl class="specs">${p.specs.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`:''}
 <p class="go"><a class="btn" href="#contact-item-${esc(p.id)}">Ask for a price</a></p><p class="cap3">${p.codes.length?'Picture, name and codes':'Picture and name'}: Dolphin Surgical Co. catalogue.</p></div></div>`);
@@ -441,7 +442,7 @@ const team=TYPES[type.value],who=$('#c-name').value.trim();e.target.reset();auto
 const box=$('#finder'),NAV=$$('#nav a').map(a=>[a.textContent,'Page',a.hash]);
 const IX=[...RANGES.map(r=>[r[1],many(total(r[0]),unit(r[0])),'#products-'+r[0]]),...P.map(p=>[p[0],p[1]+', '+D[p[4]][0],'#products-medicines-'+slug(D[p[4]][0])]),...N.map(x=>[x[2],'News, '+day(x[0]),'#news-'+slug(x[2])]),...J.map(j=>[j[0],'Job in '+j[2],'#careers-'+slug(j[2])]),...NAV];
 const seek=()=>{const s=$('#s-q').value.trim(),w=words(s),t=s?IX.filter(x=>w.every(y=>norm(x[0]+' '+x[1]).includes(y))):NAV,g=s?find(s):[],a=t.slice(0,g.length?3:8),b=g.slice(0,7-a.length);
-put('#s-list',[...a.map(x=>`<li><a href="${x[2]}"><span>${esc(x[0])}<small>${esc(x[1])}</small></span></a></li>`),...b.map(p=>`<li><a class="t" href="#item-${esc(p.id)}">${p.img?`<img src="img/${esc(p.img)}" alt="">`:''}<span>${esc(p.name)}<small>${esc(p.note||p.cat)}</small></span></a></li>`),...(g.length>b.length?[`<li><a href="#products" data-q><span>See all ${g.length} products for “${esc(s)}”</span></a></li>`]:[])].join(''));$('#s-none').hidden=a.length+b.length>0};
+put('#s-list',[...a.map(x=>`<li><a href="${x[2]}"><span>${esc(x[0])}<small>${esc(x[1])}</small></span></a></li>`),...b.map(p=>`<li><a class="t" href="#item-${esc(p.id)}">${p.img?`<img src="${src(p.img)}" alt="">`:''}<span>${esc(p.name)}<small>${esc(p.note||p.cat)}</small></span></a></li>`),...(g.length>b.length?[`<li><a href="#products" data-q><span>See all ${g.length} products for “${esc(s)}”</span></a></li>`]:[])].join(''));$('#s-none').hidden=a.length+b.length>0};
 $('#find').onclick=()=>{$('#s-q').value='';seek();box.showModal();$('#s-q').focus()};$('#s-q').oninput=seek;$('#s-x').onclick=()=>box.close();
 box.onclick=e=>{const a=e.target.closest('a');if(a?.hasAttribute('data-q')){ask=$('#s-q').value;if(location.hash==='#products'){e.preventDefault();link=true;route()}}if(a||e.target===box)box.close()};
 $('#s-q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#s-list a')?.click()}if(e.key==='Escape'){e.preventDefault();box.close()}};
