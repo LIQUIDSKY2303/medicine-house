@@ -1,33 +1,50 @@
 # Medicine House
 
-Demo website for a pharmaceutical company that makes hospital injectables. It is one self-contained page, `index.html`, with no build step.
+Demo website for a hospital supplier: surgical instruments, equipment, laparoscopy products and medicines. It is a plain web page with no build step, and it is light on every device.
 
-All products, people, figures and news in it are sample content. Replace them before using the site for a real company.
+**What is real and what is not.** The names, codes, sizes and pictures of the instruments, equipment and laparoscopy products come from the catalogues of Dolphin Surgical Co. Everything else (the company, its people, medicines, addresses, news and figures) is sample content. Replace it before using the site for a real company.
 
 ## View it
 
-Download `index.html` and open it in a browser.
+Choose **Code → Download ZIP**, unpack it and open `index.html` in a browser. Keep the files together, because the page needs `products.js` and the `img` folder beside it.
 
-To put it online with GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, pick the `click` branch and the `/ (root)` folder, then **Save**. On a free GitHub plan the repository has to be public for this.
+To put it online with GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, pick the `click` branch and the `/ (root)` folder, then **Save**. After that, every change to the branch goes live in about a minute. On a free GitHub plan the repository has to be public for this.
 
-## Sections
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The pages, their styling and the script |
+| `products.js` | 606 catalogue products, one per line |
+| `img/` | Product pictures, in one folder for each range |
+
+## Pages
 
 | Address | What it shows |
 | --- | --- |
-| `#home` | Opening scene, key figures, divisions, latest news |
+| `#home` | Opening row of instruments, the four product ranges, key figures, news |
+| `#products` | All ranges and categories, with search by name or code |
+| `#products-instruments` | General instruments: 272 products in 19 categories |
+| `#products-equipment` | Equipment: 156 products in 14 categories |
+| `#products-laparoscopy` | Laparoscopy: 178 products in 10 categories |
+| `#products-medicines` | 35 sample medicines in 6 divisions |
+| `#item-mayo-scissors` | One product: picture, codes, sizes, price request |
 | `#about` | Company story, timeline, leadership, countries |
-| `#products` | Searchable catalogue with division and form filters |
 | `#manufacturing` | Freeze-drying cycle, plants, batch checks |
 | `#research` | Dual-chamber bag demo, pipeline |
-| `#investors` | Revenue, division split, quarterly results, dates |
+| `#investors` | Revenue, sales by division, quarterly results, dates |
 | `#news` | Press releases by topic |
 | `#careers` | Open roles by location |
 | `#contact` | Enquiry form, side effect and product fault reports |
 
+Add a category to a range to link straight to it, such as `#products-instruments-scissors`.
+
 ## Change it
 
-- **Colours:** the `:root` block at the top of the `<style>` section.
-- **Products, plants, news, jobs and figures:** the lists at the top of the `<script>` section. Totals on the home page are worked out from these lists.
+- **A product:** find its line in `products.js` and edit it. To add one, copy a line and give it a new `id`. The notes at the top of the file explain each field.
+- **A picture:** save it in `img` under the range's folder, then put its name in the product's `img` field. White backgrounds look best.
+- **Colours:** the `:root` block at the top of the `<style>` section in `index.html`.
+- **Medicines, plants, news, jobs and figures:** the lists at the top of the `<script>` section. Totals are worked out from these lists.
 - **Headlines and body text:** the HTML for each section.
 
 The contact form checks its fields but does not send anything. Connect it to a form service or your own server before going live.

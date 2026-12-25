@@ -3,140 +3,165 @@
 <head>
 <meta charset="utf-8">
 <title>Medicine House</title>
-<meta name="claude:search" content="Demo corporate website for Medicine House, a maker of hospital injectables. Visitors browse a searchable catalogue of medicines, plants, a research pipeline, investor figures, news, jobs and a contact form. Deep petrol blue with coral, illustrated with glass vials on a filling line. A pharmaceutical company website template with sample content.">
+<meta name="claude:search" content="Demo website for Medicine House, a supplier of surgical instruments, hospital equipment, laparoscopy instruments and hospital medicines. Visitors search 606 catalogue products by name or code, open a product to see its picture, codes and sizes, and ask for a price. Also company, plants, research, investors, news, jobs and contact pages. White pages with fine lines, a classic serif, petrol ink and small gold details. A medical supply catalogue and company website with sample company details.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Demo website for Medicine House, a maker of hospital injectables. Sample content only.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 17v17q0 4-4 4H6q-4 0-4-4V17z' fill='%23ff6a4a'/%3E%3Cg transform='rotate(-38 20 23.5)'%3E%3Crect x='8' y='18' width='24' height='11' rx='5.5' fill='%23fff'/%3E%3Cpath d='M20 18h6.500a5.500 5.500 0 0 1 0 11H20z' fill='%2307404f'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Demo website for Medicine House: surgical instruments, hospital equipment, laparoscopy instruments and hospital medicines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 17v19q0 2-2 2H4q-2 0-2-2V17z' fill='%2312333b'/%3E%3Cg transform='rotate(-38 20 24)'%3E%3Crect x='8' y='18.500' width='24' height='11' rx='5.500' fill='%23fff'/%3E%3Cpath d='M20 18.500h6.500a5.500 5.500 0 0 1 0 11H20z' fill='%23c39a45'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&family=Libre+Caslon+Display&display=swap">
 <style>
-/* To rebrand: change the colours here, the text in the HTML, and the lists at the top of the script. */
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#04212a);--ink:light-dark(#06303d,#e8f6f7);--mute:light-dark(#43616b,#a9c8ce);
---soft:light-dark(#d8f2f2,#0a3441);--line:light-dark(#b7d5d9,#24545f);--deep:#07404f;
---on:#f3fbfb;--on2:#bfe0e5;--hot:#ff6a4a;--dark:#06222b;--bar:light-dark(#0f6f88,#45b3c8);
---d0:light-dark(#e8502e,#f0603f);--d1:light-dark(#0f8fc0,#2a9fd0);--d2:light-dark(#b98200,#c68f0c);
---d3:light-dark(#7558d8,#8b70e6);--d4:light-dark(#d24f8c,#df6199);--d5:light-dark(#2b57c9,#4a74e0);
---side:max(5vw,16px,calc((100vw - 1240px)/2))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* To rebrand: change the colours here, the text in the HTML, the lists at the top of the script, and products.js.
+   The page is light on every device: there is no dark version. */
+:root{color-scheme:only light;
+--bg:#fff;--ink:#12333b;--mute:#566a70;--line:#dce2e1;--soft:#f6f7f5;--gold:#b08736;--tone:#3f7682;--bad:#a5341f;
+--serif:"Libre Caslon Display","Libre Caslon Text",Baskerville,"Times New Roman",serif;--sans:Figtree,"Helvetica Neue",Arial,sans-serif;
+--side:max(5vw,18px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2,h3{font-weight:600;font-stretch:108%;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(33px,4vw,52px);letter-spacing:-.015em}h2{font-size:clamp(27px,3vw,40px);letter-spacing:-.01em}h3{font-size:19px;line-height:1.25}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(35px,4.3vw,54px);letter-spacing:-.012em}h2{font-size:clamp(27px,2.7vw,36px);letter-spacing:-.006em}h3{font-size:18px;font-weight:600;line-height:1.3}
 p{max-width:64ch;text-wrap:pretty}small{font-size:14px}
-a{color:inherit;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:4px}
+a{color:inherit;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}main:focus{outline:0}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:0;border-radius:99px;background:var(--hot);color:var(--dark);font-weight:600;text-decoration:none;white-space:nowrap}
-.btn:hover{background:#ff8468}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.line:hover{background:#ffffff1f}
-.btn.petrol{background:#07404f;color:var(--on)}.btn.petrol:hover{background:#0b566a}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:9;padding:10px 16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}main:focus{outline:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover{background:#235561;border-color:#235561}.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--soft);border-color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:9}
+.mute,.cap3{color:var(--mute)}.cap3{margin-top:14px;font-size:15px}
 
-.note{max-width:none;background:var(--dark);color:var(--on2);font-size:14px;text-align:center;padding:7px 16px}
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px 20px;padding:9px var(--side);background:var(--bg);border-bottom:1px solid var(--line)}
-.logo{display:inline-flex;align-items:center;gap:10px;font-size:clamp(16px,5vw,21px);font-weight:700;font-stretch:108%;text-decoration:none;white-space:nowrap}.logo svg{width:1.62em;height:1.62em;flex:none}
-#nav{display:flex;gap:4px 20px;margin-left:auto}
-#nav a{padding:10px 0;font-weight:500;text-decoration:none;white-space:nowrap}#nav a:hover,#nav a[aria-current]{box-shadow:inset 0 -3px var(--hot)}#nav .extra{display:none}
-.tool{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:99px;background:var(--soft)}.tool svg{width:18px;height:18px}
-#menu{display:none}
-@media(max-width:1220px){.bar{flex-wrap:wrap}#find{margin-left:auto}#menu{display:inline-flex}#nav{display:none;order:9;flex-basis:100%;flex-direction:column;padding-block:6px 10px}#nav.open{display:flex}#nav a{padding:11px 0;border-bottom:1px solid var(--line)}#nav a[aria-current]{box-shadow:none;font-weight:700}#nav .extra{display:block}}
-@media(max-width:620px){.bar .btn{display:none}#find span{display:none}.bar{gap:6px 10px}}
+.note{max-width:none;background:var(--soft);color:var(--mute);font-size:14px;line-height:1.45;text-align:center;text-wrap:balance;padding:7px 18px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px 22px;padding:12px var(--side);background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:11px;font:400 clamp(18px,5.6vw,25px)/1 var(--serif);text-decoration:none;white-space:nowrap}.logo svg{width:1.4em;height:1.4em;flex:none}
+#nav{display:flex;gap:4px 24px;margin-left:auto}
+#nav a{padding:10px 0;font-size:16px;text-decoration:none;white-space:nowrap}#nav a:hover{box-shadow:inset 0 -1px var(--gold)}#nav a[aria-current]{box-shadow:inset 0 -2px var(--gold)}#nav .extra{display:none}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:2px;background:none}.tool:hover{background:var(--soft)}.tool svg{width:19px;height:19px}
+#menu{display:none;border-color:var(--line);padding:0 16px}
+@media(max-width:1240px){.bar{flex-wrap:wrap}#find{margin-left:auto}#menu{display:inline-flex}#nav{display:none;order:9;flex-basis:100%;flex-direction:column;padding-block:6px 10px}#nav.open{display:flex}#nav a{padding:12px 0;border-bottom:1px solid var(--line)}#nav a[aria-current]{box-shadow:none;font-weight:600}#nav .extra{display:block}}
+@media(max-width:620px){.bar .btn{display:none}#find span{display:none}.bar{gap:6px 8px}}
 
-.band{padding:clamp(44px,6vw,92px) var(--side)}.soft{background:var(--soft)}.deep{background:var(--deep);color:var(--on)}.hotband{background:var(--hot);color:var(--dark);overflow:clip}
-.head{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:clamp(24px,3vw,44px)}.head p{color:var(--mute);max-width:50ch}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);align-items:center}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}
-.stackp>*+*{margin-top:16px}.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.45}
-@media(max-width:820px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.band{padding:clamp(44px,5.6vw,88px) var(--side)}.band+.band{padding-top:0}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(28px,6vw,96px);align-items:end;padding-block:clamp(32px,4.4vw,64px) clamp(28px,3.4vw,48px)}
+.top h1{max-width:18ch}.top p{color:var(--mute);font-size:18px;line-height:1.5}
+.head{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;justify-content:space-between;margin-bottom:clamp(22px,2.8vw,38px);padding-top:22px;border-top:1px solid var(--line)}.head p{color:var(--mute);max-width:50ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}.mid{align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.6vw,56px)}
+.gap>*+*{margin-top:18px}.lead{font-size:clamp(18.5px,1.6vw,21px);line-height:1.5}
+@media(max-width:820px){.top,.two,.three{grid-template-columns:minmax(0,1fr)}}
 
-.hero{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);min-height:clamp(640px,39vw,1000px);background:var(--deep);color:var(--on);overflow:clip}
-.copy{align-self:center;padding:48px 0 48px var(--side)}.copy p{margin-top:20px;color:var(--on2);font-size:19px;max-width:40ch}.copy .go{color:var(--on);font-size:16.5px;max-width:none}
-.pic{position:relative}.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.pic text{font-stretch:75%;fill:#06303d}.pic .sign{font-stretch:100%;font-size:23px;font-weight:600;fill:#d5eef2}
-@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.copy{padding:36px var(--side) 4px}.copy p{font-size:17.5px}.pic{height:max(330px,60vw)}}
+.plate{--k:min(13.5px,.98vw);padding-top:0}
+.plate ul{display:flex;align-items:flex-end}.plate li{flex:1 1 auto;min-width:74px}
+.plate a{display:block;text-decoration:none}.plate img{display:block;width:auto;height:calc(var(--k)*var(--cm));margin-inline:auto;transition:translate .35s}.plate a:hover img{translate:0 -6px}
+.plate span{display:block;width:0;min-width:100%;min-height:6.6em;margin-top:14px;padding:10px 5px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35;text-align:center;color:var(--mute)}.plate a:hover span{color:var(--ink)}.plate small{display:block;font-size:13px}
+.plate p{max-width:none;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:900px){.plate{--k:1.7vw}.plate .x{display:none}}
+@media(max-width:600px){.plate{--k:2.2vw}.plate .y{display:none}.plate li{min-width:60px}.plate span{min-height:7.9em}}
 
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.figs dd{font-size:clamp(44px,6vw,80px);font-weight:500;font-stretch:104%;line-height:1;letter-spacing:-.03em}.figs dt{margin-top:8px;color:var(--mute);max-width:18ch;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tiles a{display:block;padding:0 clamp(14px,2vw,28px);border-left:1px solid var(--line);text-decoration:none}.tiles a:first-child{padding-left:0;border:0}.tiles a:last-child{padding-right:0}
+.tiles .pic{display:block;height:clamp(150px,19vw,240px);margin-bottom:22px}.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:contain;transition:scale .4s}a:hover>.pic img,a:hover>.pic svg,a.pic:hover img,a.pic:hover svg{scale:1.035}
+.tiles h3{font:400 25px/1.15 var(--serif)}.tiles p{margin:8px 0 10px;font-size:15.5px;line-height:1.5;color:var(--mute)}.tiles a:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}.tiles a:nth-child(odd){padding-left:0;border:0}.tiles a:nth-child(even){padding-right:0}}
+@media(max-width:420px){.tiles h3{font-size:22px}.tiles p{font-size:15px}}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}.figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.figs dd{font:400 clamp(38px,4.6vw,60px)/1 var(--serif)}.figs dt{margin-top:8px;color:var(--mute);max-width:20ch;text-wrap:balance}
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cap{flex:none;width:1.5em;height:1.5em}
-.divs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px}
-.divs a{display:flex;gap:20px;text-decoration:none}.divs .cap{width:104px;height:104px;transition:rotate .5s}.divs a:hover .cap{rotate:35deg}.divs a:hover h3{text-decoration:underline;text-decoration-color:var(--hot)}
-.divs h3{font-size:22px;margin:6px 0}.divs p{line-height:1.4}.divs small{display:block;margin-top:8px;color:var(--mute)}
-.tease{position:relative;height:300px}.tease svg{position:absolute;width:330px;left:50%;top:-40px;translate:-50% 0;rotate:9deg}@media(max-width:820px){.tease{height:330px}.tease svg{top:6px}}
-.rows>li{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:6px 24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}.rows>li:last-child{border-bottom:1px solid var(--line)}
-.rows time,.rows small{color:var(--mute);font-size:15px}.rows a{font-size:19px;font-weight:600;text-decoration:none}.rows a:hover{text-decoration:underline;text-decoration-color:var(--hot)}
-.jobs>li{grid-template-columns:minmax(0,1fr) 9em 9em 4em}.jobs b{font-size:19px;font-weight:600}.jobs a{font-size:16px;text-decoration:underline;text-decoration-color:var(--hot)}.cal>li{grid-template-columns:10em minmax(0,1fr)}
+.rows>li{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:4px 24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}.head+.rows>li:first-child{border-top:0;padding-top:0}.rows>li:last-child{border-bottom:1px solid var(--line)}
+.rows time,.rows small{color:var(--mute);font-size:15px}.rows a{font-size:18px;font-weight:500;text-decoration:none}.rows a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.jobs>li{grid-template-columns:minmax(0,1fr) 9em 9em 4em}.jobs b{font-size:18px;font-weight:500}.jobs a{font-size:16px;text-decoration:underline;text-decoration-color:var(--gold)}.cal>li{grid-template-columns:10em minmax(0,1fr)}
 @media(max-width:700px){.rows>li{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:auto auto minmax(0,1fr);gap:4px 14px}.jobs b{grid-column:1/-1}.jobs a{justify-self:end;padding:8px 0}}
+.ask p{margin:10px 0 18px;color:var(--mute)}
 
-.top{position:relative;overflow:clip;padding-block:clamp(44px,5.4vw,84px)}.top h1{max-width:19ch}.top p{margin-top:18px;color:var(--on2);font-size:18.5px;max-width:48ch}.top>*{position:relative}
-.top .cap{position:absolute;right:max(-60px,-4vw);top:50%;translate:0 -50%;width:clamp(240px,32vw,440px);height:auto;aspect-ratio:1}
-@media(max-width:700px){.top .cap{display:none}}
-.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:30px 0}.time li{position:relative;padding:22px 22px 0 0;border-top:2px solid var(--bar)}.time li::before{content:"";position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--hot)}.time b{display:block;font-size:27px;font-weight:600;line-height:1.2}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px}.team li{display:flex;gap:16px}.team p{color:var(--mute);font-size:15.5px;line-height:1.45}.team b{display:block;font-weight:500;margin-block:1px 4px}
-.ini{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--c);color:light-dark(#fff,#04212a);font-size:20px;font-weight:700}
-.geo div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.geo dt{font-weight:600;font-size:19px}
+.crumbs{display:flex;flex-wrap:wrap;gap:0 10px;margin-bottom:6px;color:var(--mute);font-size:15px}.crumbs a{padding:8px 0;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs a+a::before{content:"/";margin-right:10px;color:var(--line)}
+.tabs{display:flex;gap:4px 30px;overflow-x:auto;scrollbar-width:none;margin-bottom:clamp(24px,3vw,40px);border-bottom:1px solid var(--line)}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:none;padding:12px 0 13px;color:var(--mute);text-decoration:none}.tabs a:hover{color:var(--ink)}.tabs a[aria-current]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px var(--gold)}
+.shelf{display:grid;grid-template-columns:clamp(120px,15vw,190px) minmax(0,1fr) minmax(0,2.1fr);gap:20px clamp(24px,3.6vw,56px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line)}.shelf:first-child{padding-top:0;border:0}
+.shelf .pic{height:clamp(120px,15vw,190px)}.shelf h2{font-size:clamp(25px,2.2vw,30px)}.shelf h2 a{text-decoration:none}.shelf h2 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px}.shelf p{margin:10px 0 8px;color:var(--mute);line-height:1.5}
+.shelf ul{columns:3 190px;column-gap:28px}.shelf li a{display:block;padding:6px 0;break-inside:avoid;line-height:1.4;text-decoration:none}.shelf li a:hover{text-decoration:underline}.shelf li small,.cats small{flex:none;color:var(--mute)}.shelf li small{margin-left:7px}
+@media(max-width:820px){.shelf{grid-template-columns:96px minmax(0,1fr)}.shelf .pic{height:110px}.shelf ul{grid-column:1/-1;columns:2 150px}.shelf li a{padding:9px 0}}
+.shop{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(28px,3.6vw,56px);align-items:start}
+.cats{position:sticky;top:92px;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:thin}.cats a{display:flex;justify-content:space-between;gap:14px;padding:7px 8px 7px 0;color:var(--mute);line-height:1.4;text-decoration:none}.cats a:hover{color:var(--ink)}.cats a[aria-current]{color:var(--ink);font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between;margin-bottom:18px}.tally h2{font-size:27px}.tally .tool{margin-right:-12px}.pickcat{display:none}
+@media(max-width:900px){.shop{grid-template-columns:minmax(0,1fr);gap:22px}.cats{display:none}.pickcat{display:block;margin-bottom:24px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(50%,212px),1fr));padding:1px 0 0 1px}
+.grid a{position:relative;display:flex;flex-direction:column;margin:-1px 0 0 -1px;padding:20px 18px 18px;border:1px solid var(--line);text-decoration:none;transition:border-color .2s}.grid a:hover{z-index:1;border-color:var(--gold)}
+.grid .pic,.frame{position:relative;display:grid}.grid .pic{aspect-ratio:var(--ar,1);min-height:0;margin-bottom:16px}.grid .pic img{position:absolute;inset:0}.grid b{font-weight:500;line-height:1.35}.grid small{margin-top:4px;color:var(--mute);line-height:1.4}.grid .sub{grid-column:1/-1;padding:clamp(26px,3vw,40px) 0 16px;font-size:25px}.grid .sub:first-child{padding-top:0}
+.none{place-items:center;color:var(--mute);font-size:14px;text-align:center}
+.more{margin-top:28px;text-align:center}#p-credit{margin-top:clamp(26px,3vw,40px)}
+@media(max-width:520px){.grid a{padding:14px 12px}.grid b{font-size:15.5px}}
+.item{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.frame{--p:clamp(20px,3vw,44px);height:clamp(360px,66vh,640px);border:1px solid var(--line)}.frame.pic img{position:absolute;inset:var(--p);width:calc(100% - 2*var(--p));height:calc(100% - 2*var(--p))}
+.item h1{font-size:clamp(31px,3.3vw,44px)}.item h1+p{margin-top:12px}.item table{margin-top:26px}.specs div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:2px 18px;padding:10px 0;border-bottom:1px solid var(--line)}.specs{margin-top:22px}.specs dt{color:var(--mute)}
+#kin .grid a:nth-child(n+5){display:none}@media(min-width:708px) and (max-width:942px){#kin .grid a:nth-child(n+4){display:none}}@media(min-width:1180px){#kin .grid a:nth-child(5){display:flex}}
+.turn{display:flex;gap:22px;margin-left:auto}.turn a+a::before{display:none}
+@media(max-width:820px){.item{grid-template-columns:minmax(0,1fr)}.frame{height:clamp(300px,88vw,520px)}.turn{margin-left:0;flex-basis:100%}}
+@media(max-width:480px){.specs div{grid-template-columns:minmax(0,1fr)}}
+
+.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:28px 0}.time li{position:relative;padding:20px 24px 0 0;border-top:1px solid var(--line)}.time li::before{content:"";position:absolute;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}.time b{display:block;font:400 27px/1.3 var(--serif)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px}.team li{display:flex;gap:18px}.team p{color:var(--mute);line-height:1.5}.team b{display:block;font-weight:400;margin-block:1px 4px}
+.ini{flex:none;display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;font:400 20px/1 var(--serif)}
+.geo div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.geo div:first-child{border:0;padding-top:0}.geo dt{font:400 21px/1.35 var(--serif)}
 @media(max-width:620px){.geo div{grid-template-columns:minmax(0,1fr)}}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:99px;background:none}.chips button:hover{background:var(--soft)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:16px;margin-block:22px}@media(max-width:620px){.filter{grid-template-columns:minmax(0,1fr)}}
-label{display:block;font-weight:600;font-size:15px}
-input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);font-size:16px;font-weight:400}textarea{min-height:140px;resize:vertical}
-[aria-invalid=true]{border:2px solid var(--d0)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:13px 16px 13px 0;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:14.5px;color:var(--mute);font-weight:500}
-td:first-child{font-weight:600}td .cap{vertical-align:-.42em;margin-right:12px}.num{text-align:end}
-@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{grid-column:1/-1;border:0;padding:2px 0 2px 7.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute)}.stack td:first-child{grid-column:1;align-self:center;padding:0;font-size:18px}.stack td:last-child{grid-area:1/2;padding:0}.stack td:last-child a{display:block;padding:8px 0}.stack td:first-child::before,.stack td:last-child::before{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:2px 26px}.chips button{min-height:44px;padding:0;border:0;background:none;color:var(--mute)}.chips button:hover{color:var(--ink)}.chips button[aria-pressed=true]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px var(--gold)}
+label{display:block;font-weight:500;font-size:15px}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid #87989c;border-radius:2px;background:var(--bg);font-size:16px;font-weight:400;-webkit-appearance:none;appearance:none}textarea{min-height:170px;resize:vertical}input::placeholder{color:#6d7f84;opacity:1}input::-webkit-search-cancel-button{filter:grayscale(1)}
+select{padding-right:40px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2312333b' stroke-width='1.500'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center/12px}
+[aria-invalid=true]{border:2px solid var(--bad)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:12px 16px 12px 0;text-align:start;border-bottom:1px solid var(--line);vertical-align:baseline}th{font-size:14.5px;color:var(--mute);font-weight:400}
+td:first-child{font-weight:500}th.num,td.num{text-align:end}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{grid-column:1/-1;border:0;padding:2px 0 2px 5.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:5.2em;margin-left:-5.5em;color:var(--mute)}.stack td:first-child{grid-column:1;align-self:center;padding:0;font-size:18px}.stack td:last-child{grid-area:1/2;padding:0}.stack td:last-child a{display:block;padding:8px 0}.stack td:first-child::before,.stack td:last-child::before{display:none}}
 
-#dry{display:block;width:100%;touch-action:pan-y}#dry text{font-size:14px;fill:var(--on)}#dry .g{stroke:#ffffff2e}#dry .ln{fill:none;stroke:var(--hot);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}#dry .x{stroke:#fff}#dry circle{fill:var(--hot);stroke:#fff;stroke-width:2}
-.deep .three p{color:var(--on2)}.deep .three{margin-top:26px}.deep h3{margin-bottom:6px}
-.deep details{margin-top:24px}.deep th{color:var(--on2)}.deep th,.deep td{border-color:#ffffff2e}
-summary{cursor:pointer;font-weight:600}
-.plant b{display:block;font-size:clamp(38px,4.2vw,58px);font-weight:500;line-height:1;letter-spacing:-.03em;margin-top:20px}.plant h3{font-size:25px}.plant span{color:var(--mute)}@media(min-width:821px){.plant .unit{display:block;min-height:3.1em}}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 56px}.checks p{margin-top:4px}
-.bag{display:block;width:min(100%,320px);margin-inline:auto}.bag g,.bag .mix{transition:opacity .7s}.bag .mix{opacity:0}.bag text{fill:#06303d;font-weight:700}.nb{white-space:nowrap}
+#dry{display:block;width:100%;touch-action:pan-y}#dry text{font-size:14px;fill:var(--ink)}#dry .g{stroke:var(--line)}#dry .ln{fill:none;stroke:var(--tone);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#dry .x{stroke:var(--gold)}#dry circle{fill:var(--gold);stroke:#fff;stroke-width:2}
+.steps3{margin-top:30px}.steps3 h3,.checks h3{margin-bottom:4px}.steps3 p,.checks p{color:var(--mute)}
+details{margin-top:22px}summary{cursor:pointer;font-weight:500}
+.works{display:block;width:100%}.works text{fill:var(--ink);font-weight:600}.works .sign{font-size:23px;font-weight:500}.pic text{fill:var(--ink);font-weight:600}
+.plant h3{font:400 27px/1.2 var(--serif)}.plant b{display:block;margin-top:20px;font:400 clamp(36px,3.8vw,50px)/1.1 var(--serif)}.plant span{color:var(--mute)}@media(min-width:821px){.plant .unit{display:block;min-height:3.2em}}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 56px}
+.bag{display:block;width:min(100%,300px);margin-inline:auto}.bag g,.bag .mix{transition:opacity .7s}.bag .mix{opacity:0}.bag text{fill:#12333b;font-weight:600}.nb{white-space:nowrap}
 .bag[data-s="1"] .up{opacity:.5}.bag[data-s="1"] .mix{opacity:.6}.bag[data-s="1"] .pow{opacity:.55}.bag[data-s="1"] .seal{opacity:.22}
 .bag[data-s="2"] .up,.bag[data-s="2"] .pow{opacity:0}.bag[data-s="2"] .mix{opacity:1}.bag[data-s="2"] .seal{opacity:.1}
-.pipe li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 7em;gap:8px 28px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.pipe .nm{display:flex;gap:12px;align-items:center;font-weight:600}.track{display:flex;gap:3px}.track i{flex:1;height:14px;background:var(--line)}.track i.on{background:var(--bar)}.track i:first-child{border-radius:4px 0 0 4px}.track i:last-child{border-radius:0 4px 4px 0}
-@media(max-width:700px){.pipe li{grid-template-columns:minmax(0,1fr) 6.4em}.pipe .nm{grid-column:1/-1}}
-.cols{display:flex;height:290px;border-bottom:1px solid var(--mute)}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-weight:600}.cols i{width:24px;border-radius:4px 4px 0 0;background:var(--bar)}.cols div:last-child i{background:var(--hot)}
+.pipe li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 7em;gap:8px 28px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.pipe li:first-child{border:0;padding-top:0}.pipe b{font-weight:500}.track{display:flex;gap:3px}.track i{flex:1;height:8px;background:#e6eaea}.track i.on{background:var(--tone)}
+@media(max-width:700px){.pipe li{grid-template-columns:minmax(0,1fr) 6.4em}.pipe b{grid-column:1/-1}}
+.cols{display:flex;height:290px;border-bottom:1px solid var(--mute)}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-weight:500}.cols i{width:24px;border-radius:3px 3px 0 0;background:var(--tone)}.cols div:last-child i{background:var(--gold)}
 .yrs{display:flex;padding-top:8px;color:var(--mute)}.yrs span{flex:1;text-align:center}
-.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:0 16px;align-items:center;padding:9px 0}.hb div{display:flex;align-items:center;gap:10px;font-weight:600}.hb i{height:20px;border-radius:0 4px 4px 0;background:var(--bar)}
-.cap3{color:var(--mute);margin-top:8px;font-size:15px}
-.news details{border-top:1px solid var(--line);padding:20px 0}.news summary{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:4px 24px;align-items:baseline;list-style:none;font-weight:400}.news summary::-webkit-details-marker{display:none}.news summary h3{font-size:21px}.news summary:hover h3{text-decoration:underline;text-decoration-color:var(--hot)}.news time,.news small{color:var(--mute);font-size:15px}.news details p{margin:14px 0 0 calc(11em + 24px)}
+.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:0 16px;align-items:center;padding:9px 0}.hb div{display:flex;align-items:center;gap:10px;font-weight:500}.hb i{height:16px;border-radius:0 3px 3px 0;background:var(--tone)}
+.h27{font-size:27px;margin-bottom:20px}
+.news details{margin:0;border-top:1px solid var(--line);padding:20px 0}.news summary{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:4px 24px;align-items:baseline;list-style:none;font-weight:400}.news summary::-webkit-details-marker{display:none}.news summary h3{font:400 24px/1.25 var(--serif)}.news summary:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px}.news time,.news small{color:var(--mute);font-size:15px}.news details p{margin:14px 0 0 calc(11em + 24px)}
 @media(max-width:700px){.news summary{grid-template-columns:minmax(0,1fr)}.news details p{margin-left:0}}
-form{display:grid;gap:18px}.warn{padding:14px 18px;background:var(--soft);border-radius:10px;font-weight:500}.done{font-weight:600}
+form{display:grid;gap:20px}.warn{padding:14px 18px;background:var(--soft);font-weight:500}.done{font-weight:500}
 address{font-style:normal}
 
-footer{background:var(--dark);color:var(--on2);padding:clamp(40px,5vw,72px) var(--side) 28px}footer .cols4{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.2fr;gap:36px}footer h3{color:var(--on);font-size:16px;margin-bottom:8px}footer li a{display:inline-block;padding:5px 0;text-decoration:none}footer li a:hover{text-decoration:underline;text-decoration-color:var(--hot)}footer .logo{color:var(--on);margin-bottom:14px}footer .end{max-width:none;margin-top:36px;padding-top:18px;border-top:1px solid #ffffff2e;font-size:14px}
-@media(max-width:820px){footer .cols4{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols4>:first-child{grid-column:1/-1}}
-dialog{width:min(640px,calc(100vw - 24px));max-height:80vh;margin-top:8vh;padding:22px;border:0;border-radius:18px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04212ab3}dialog .row{display:flex;gap:10px;align-items:end}dialog .row label{flex:1}dialog li a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}dialog li a:hover{background:var(--soft)}dialog li small{display:block;font-weight:400;color:var(--mute)}
-#tip{position:fixed;left:0;top:0;z-index:20;pointer-events:none;padding:7px 12px;border-radius:8px;background:var(--dark);color:var(--on);font-size:14.5px;box-shadow:0 0 0 1px #ffffff40;max-width:280px}
+footer{background:var(--soft);border-top:1px solid var(--line);padding:clamp(40px,5vw,68px) var(--side) 26px}footer .cols4{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.2fr;gap:36px}footer h3{font-size:16px;margin-bottom:8px}footer li a{display:inline-block;padding:5px 0;color:var(--mute);text-decoration:none}footer li a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold)}footer address,footer .end{color:var(--mute)}footer .logo{margin-bottom:16px}footer .end{max-width:none;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:940px){footer .cols4{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols4>:first-child{grid-column:1/-1}footer li a{padding:8px 0}}
+dialog{width:min(640px,calc(100vw - 24px));max-height:82vh;margin-top:8vh;padding:24px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #12333b29}dialog::backdrop{background:#ffffffd1}dialog .row{display:flex;gap:10px;align-items:end}dialog .row label{flex:1}
+dialog li a{display:block;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;line-height:1.35}dialog li a:hover{background:var(--soft)}dialog li .t{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center}dialog li img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply}dialog li .t span{grid-column:2}dialog li small{display:block;font-weight:400;color:var(--mute)}
+#tip{position:fixed;left:0;top:0;z-index:20;pointer-events:none;padding:7px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);font-size:14.5px;box-shadow:0 6px 24px #12333b1f;max-width:280px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="glass"><stop stop-color="#f4fdfd"/><stop offset=".5" stop-color="#c3e5eb"/><stop offset="1" stop-color="#84bac9"/></linearGradient>
-<linearGradient id="liquid"><stop stop-color="#d9f6f8"/><stop offset="1" stop-color="#6db8c8"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#f3f8f9"/><stop offset=".55" stop-color="#b4c8cd"/><stop offset="1" stop-color="#7f9ca4"/></linearGradient>
-<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#f3f8f9"/><stop offset=".5" stop-color="#b4c8cd"/><stop offset="1" stop-color="#7f9ca4"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#f7fbfb"/><stop offset=".5" stop-color="#dbe8ea"/><stop offset="1" stop-color="#adc3c8"/></linearGradient>
+<linearGradient id="liquid"><stop stop-color="#e8f3f4"/><stop offset="1" stop-color="#a9c9cf"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#f6f8f8"/><stop offset=".55" stop-color="#c3ced0"/><stop offset="1" stop-color="#93a5a9"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#f6f8f8"/><stop offset=".5" stop-color="#c9d3d5"/><stop offset="1" stop-color="#9dadb1"/></linearGradient>
 <path id="body" d="M40 44v14c0 14-36 16-36 42v150q0 16 16 16h80q16 0 16-16V100c0-26-36-28-36-42V44z"/>
 <clipPath id="inside"><use href="#body"/></clipPath>
-<g id="shine"><g clip-path="url(#inside)"><path d="M84 40h40v230H78c12-70 14-160 6-230z" fill="#063a49" opacity=".17"/><rect x="13" y="102" width="9" height="146" rx="4.5" fill="#fff" opacity=".85"/></g><rect x="34" y="34" width="52" height="12" rx="5" fill="url(#glass)"/></g>
+<g id="shine"><g clip-path="url(#inside)"><path d="M84 40h40v230H78c12-70 14-160 6-230z" fill="#12333b" opacity=".12"/><rect x="13" y="102" width="9" height="146" rx="4.5" fill="#fff" opacity=".9"/></g><rect x="34" y="34" width="52" height="12" rx="5" fill="url(#glass)"/></g>
 <g id="bung"><path d="M34 12q0-6 6-6h40q6 0 6 6v10H34z" fill="#8b9ba1"/><path d="M42 22h36v18H42z" fill="#6c7d83"/><rect x="40" y="9" width="22" height="3" rx="1.5" fill="#c4d0d4"/></g>
-<g id="crimp"><path d="M31 16h58v27q0 5-5 5H36q-5 0-5-5z" fill="url(#metal)"/><rect x="26" y="3" width="68" height="17" rx="5" fill="var(--c)"/><path d="M72 3h17q5 0 5 5v7q0 5-5 5H72z" fill="#041f28" opacity=".22"/><rect x="32" y="7" width="28" height="3.5" rx="1.7" fill="#fff" opacity=".6"/></g>
-<g id="tag"><path d="M4 132h112v92H4z" fill="#fff"/><path d="M4 132h112v13H4z" fill="var(--c)"/><path d="M88 132h28v92H84q6-46 4-92z" fill="#063a49" opacity=".12"/></g>
-<symbol id="lid" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#c6d4d8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#8fa7ae" stroke-width="3" stroke-dasharray="2 4"/><circle cx="50" cy="50" r="38" fill="var(--c)"/><path d="M50 12a38 38 0 0 1 24 67.500A60 60 0 0 0 50 12z" fill="#041f28" opacity=".18"/><path d="M20 42a31 31 0 0 1 21-21" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" opacity=".7"/><circle cx="50" cy="50" r="12" fill="none" stroke="#041f28" stroke-width="2" opacity=".28"/></symbol>
-<symbol id="mark" viewBox="0 0 40 40"><path d="M20 2 38 17v17q0 4-4 4H6q-4 0-4-4V17z" fill="#ff6a4a"/><g transform="rotate(-38 20 23.500)"><rect x="8" y="18" width="24" height="11" rx="5.500" fill="#fff"/><path d="M20 18h6.500a5.500 5.500 0 0 1 0 11H20z" fill="#07404f"/></g></symbol>
+<g id="crimp"><path d="M31 16h58v27q0 5-5 5H36q-5 0-5-5z" fill="url(#metal)"/><rect x="26" y="3" width="68" height="17" rx="5" fill="var(--c)"/><path d="M72 3h17q5 0 5 5v7q0 5-5 5H72z" fill="#12333b" opacity=".2"/><rect x="32" y="7" width="28" height="3.5" rx="1.7" fill="#fff" opacity=".55"/></g>
+<g id="tag"><path d="M4 132h112v92H4z" fill="#fff"/><path d="M4 132h112v5H4z" fill="var(--c)"/><path d="M88 132h28v92H84q6-46 4-92z" fill="#12333b" opacity=".08"/></g>
+<symbol id="mark" viewBox="0 0 40 40"><path d="M3 17.500 20 3.500l17 14V35q0 2-2 2H5q-2 0-2-2z" fill="none" stroke="#12333b" stroke-width="2" stroke-linejoin="round"/><g transform="rotate(-38 20 24)"><path d="M20 19h6a5 5 0 0 1 0 10h-6z" fill="#c39a45"/><rect x="9" y="19" width="22" height="10" rx="5" fill="none" stroke="#12333b" stroke-width="2"/><path d="M20 19v10" stroke="#12333b" stroke-width="2"/></g></symbol>
 </defs></svg>
 
 <button class="skip btn" id="skip">Skip to content</button>
-<p class="note">Demo site. The products, people and figures shown for Medicine House are sample content.</p>
+<p class="note">Demo site. Company details, people, medicines and figures are samples.</p>
 <header class="bar">
 <a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>Medicine House</a>
-<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#products">Products</a><a href="#manufacturing">Manufacturing</a><a href="#research">Research</a><a href="#investors">Investors</a><a href="#news">News</a><a href="#careers">Careers</a><a class="extra" href="#contact">Contact us</a></nav>
-<button class="tool" id="find" aria-label="Search the site"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6"/><path d="m13 13 5 5"/></svg><span>Search</span></button>
+<nav id="nav" aria-label="Main"><a href="#products">Products</a><a href="#about">About</a><a href="#manufacturing">Manufacturing</a><a href="#research">Research</a><a href="#investors">Investors</a><a href="#news">News</a><a href="#careers">Careers</a><a class="extra" href="#contact">Contact us</a></nav>
+<button class="tool" id="find" aria-label="Search the site"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6"/><path d="m13 13 5 5"/></svg><span>Search</span></button>
 <a class="btn" href="#contact">Contact us</a>
 <button class="tool" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
@@ -144,111 +169,123 @@ dialog{width:min(640px,calc(100vw - 24px));max-height:80vh;margin-top:8vh;paddin
 <main id="main" tabindex="-1">
 
 <section data-view="home">
-<div class="hero"><div class="copy"><h1>Sterile injectables for critical care, infection and anaesthesia</h1><p>Medicine House develops, makes and supplies hospital medicines, from the active ingredient to the labelled vial.</p><p class="go"><a class="btn" href="#products">Browse products</a><a class="btn line" href="#manufacturing">See how they are made</a></p></div>
-<div class="pic"><svg viewBox="0 -30 860 670" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Glass vials on a filling line: filled, stoppered, then capped and labelled">
-<path d="M396-60h700v620H396z" fill="#0b4f61"/><path d="M111-60h163l246 620H250z" fill="#fff" opacity=".05"/>
-<circle cx="652" cy="190" r="160" fill="#126478"/><circle cx="652" cy="190" r="160" fill="none" stroke="#1d7c92" stroke-width="12"/><circle cx="652" cy="190" r="122" fill="none" stroke="#1d7c92" stroke-width="3"/><g stroke="#2b91a7" stroke-width="11" stroke-linecap="round"><path d="M652 120v140M591 155l122 70M591 225l122-70"/></g><circle cx="652" cy="190" r="23" fill="#2b91a7"/><path d="M518 146a142 142 0 0 1 88-90" fill="none" stroke="#6cc3d3" stroke-width="8" stroke-linecap="round" opacity=".65"/>
-<path d="M124 102c74 0 40-150 150-170" fill="none" stroke="#8fd0dc" stroke-width="8"/><rect x="376" y="20" width="22" height="524" fill="url(#metal)"/><rect x="22" y="46" width="376" height="34" rx="6" fill="url(#beam)"/>
-<rect x="90" y="74" width="38" height="58" rx="5" fill="url(#metal)"/><path d="M103 130h12v56l-4 46h-4l-4-46z" fill="url(#metal)"/><rect x="281" y="76" width="28" height="124" fill="url(#metal)"/><rect x="260" y="196" width="70" height="17" rx="5" fill="url(#beam)"/>
-<g fill="#2b5c6a"><path d="M130 590h22v60h-22zM470 590h22v60h-22zM780 590h22v60h-22z"/></g><rect x="6" y="540" width="1200" height="60" rx="30" fill="url(#beam)"/><rect x="16" y="552" width="1190" height="36" rx="18" fill="#0a4252"/>
-<g fill="#04303c" opacity=".45"><ellipse cx="124" cy="541" rx="84" ry="5"/><ellipse cx="310" cy="541" rx="84" ry="5"/><ellipse cx="496" cy="541" rx="84" ry="5"/><ellipse cx="682" cy="541" rx="84" ry="5"/><ellipse cx="868" cy="541" rx="84" ry="5"/></g>
-<g transform="translate(36 215.500) scale(1.22)"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="200" width="120" height="80" fill="url(#liquid)"/><ellipse cx="60" cy="200" rx="56" ry="6" fill="#e9fbfc"/></g><rect x="58.500" y="14" width="3" height="186" fill="#e0f8fa"/><use href="#shine"/></g>
-<g transform="translate(222 215.500) scale(1.22)"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="140" width="120" height="140" fill="url(#liquid)"/><ellipse cx="60" cy="140" rx="56" ry="6" fill="#e9fbfc"/></g><use href="#shine"/><use href="#bung"/></g>
-<g transform="translate(408 215.500) scale(1.22)" style="--c:#f0603f"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><path d="M0 212q60-10 120 0v60H0z" fill="#fbfefe"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="166" font-size="16" font-weight="700">Pantoprazole</text><text x="26" y="184" font-size="15" font-weight="600">40 mg</text><text x="26" y="202" font-size="11">Freeze-dried powder</text><text x="26" y="215" font-size="11">for injection</text></g>
-<g transform="translate(594 215.500) scale(1.22)" style="--c:#2a9fd0"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><path d="M0 212q60-10 120 0v60H0z" fill="#fbfefe"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="166" font-size="16" font-weight="700">Vancomycin</text><text x="26" y="184" font-size="15" font-weight="600">1 g</text><text x="26" y="202" font-size="11">Freeze-dried powder</text><text x="26" y="215" font-size="11">for infusion</text></g>
-<g transform="translate(780 215.500) scale(1.22)" style="--c:#d39a12"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="120" width="120" height="160" fill="url(#liquid)"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="166" font-size="16" font-weight="700">Rocuronium</text><text x="26" y="184" font-size="15" font-weight="600">50 mg/5 mL</text><text x="26" y="202" font-size="11">Solution for injection</text></g>
-<text class="sign" x="109" y="578" text-anchor="middle">Fill</text><text class="sign" x="295" y="578" text-anchor="middle">Stopper</text><text class="sign" x="574" y="578" text-anchor="middle">Cap and label</text>
-</svg></div></div>
-
-<div class="band"><dl class="figs"><div><dt>hospital medicines</dt><dd data-n="products">35</dd></div><div><dt>countries supplied</dt><dd data-n="countries">28</dd></div><div><dt>million vials and bags a year</dt><dd data-n="units">114</dd></div><div><dt>people in plants, labs and the field</dt><dd data-n="people">2,100</dd></div></dl></div>
-
-<div class="band soft"><div class="head"><h2>Six divisions, one cap colour each</h2><p>The colour helps pharmacies sort stock. The label is always what identifies the medicine.</p></div><div class="divs" id="divs"></div></div>
-
-<div class="band hotband"><div class="two"><div><h2>Powder and diluent in one bag</h2><p style="margin-top:16px">The dual-chamber bag keeps an antibiotic dry until it is needed. Squeeze it and the two parts mix, with no needle and no second vial.</p><p class="go"><a class="btn petrol" href="#research">See how it mixes</a></p></div><div class="tease"><svg data-bag class="bag" data-s="0" viewBox="0 0 300 440" role="img" aria-label="Dual-chamber infusion bag, liquid above and powder below"></svg></div></div></div>
-
+<div class="band top"><h1>Surgical instruments, hospital equipment and medicines</h1><div><p>For operating theatres, wards and pharmacies: <span data-n="items">606</span> instruments and equipment items, and <span data-n="products">35</span> hospital medicines.</p><p class="go"><a class="btn" href="#products">Browse products</a><a class="btn line" href="#contact-product-enquiry">Ask for a price</a></p></div></div>
+<div class="band plate"><ul>
+<li class="x"><a href="#item-taylor-reflex-hammer"><img src="img/instruments/taylor-reflex-hammer.webp" width="218" height="860" style="--cm:20" alt=""><span>Taylor reflex hammer<small>20 cm</small></span></a></li>
+<li class="x"><a href="#item-mayo-scissors-tungsten-carbide"><img src="img/instruments/mayo-scissors-tungsten-carbide.webp" width="319" height="860" style="--cm:17" alt=""><span>Mayo scissors<small>17 cm</small></span></a></li>
+<li><a href="#item-rampley-sponge-forceps"><img src="img/instruments/rampley-sponge-forceps.webp" width="306" height="860" style="--cm:25" alt=""><span>Rampley sponge forceps<small>25 cm</small></span></a></li>
+<li><a href="#item-adson-forceps-tungsten-carbide"><img src="img/instruments/adson-forceps-tungsten-carbide.webp" width="157" height="860" style="--cm:12" alt=""><span>Adson forceps<small>12 cm</small></span></a></li>
+<li><a href="#item-simpson-braun-obstetric-forceps"><img src="img/instruments/simpson-braun-obstetric-forceps.webp" width="275" height="860" style="--cm:30" alt=""><span>Simpson-Braun obstetric forceps<small>30 cm</small></span></a></li>
+<li><a href="#item-mayo-hegar-needle-holder-tungsten-carbide"><img src="img/instruments/mayo-hegar-needle-holder-tungsten-carbide.webp" width="398" height="860" style="--cm:20" alt=""><span>Mayo-Hegar needle holder<small>20 cm</small></span></a></li>
+<li class="x"><a href="#item-cheatle-sterilising-forceps"><img src="img/instruments/cheatle-sterilising-forceps.webp" width="282" height="860" style="--cm:27" alt=""><span>Cheatle sterilising forceps<small>27 cm</small></span></a></li>
+<li class="y"><a href="#item-castroviejo-micro-needle-holder"><img src="img/instruments/castroviejo-micro-needle-holder.webp" width="205" height="860" style="--cm:14" alt=""><span>Castroviejo needle holder<small>14 cm</small></span></a></li>
+<li class="x"><a href="#item-lister-bandage-scissors"><img src="img/instruments/lister-bandage-scissors.webp" width="334" height="860" style="--cm:20" alt=""><span>Lister bandage scissors<small>20 cm</small></span></a></li>
+</ul><p>From the general instruments range, drawn to the same scale.</p></div>
+<div class="band"><div class="head"><h2>Four product ranges</h2><a href="#products">See all products</a></div><div class="tiles" id="h-ranges"></div></div>
+<div class="band"><dl class="figs"><div><dt>countries supplied</dt><dd data-n="countries">28</dd></div><div><dt>plants in India</dt><dd data-n="plants">3</dd></div><div><dt>million vials and bags a year</dt><dd data-n="units">114</dd></div><div><dt>people in plants, labs and the field</dt><dd data-n="people">2,100</dd></div></dl></div>
 <div class="band"><div class="head"><h2>Latest news</h2><a href="#news">All news</a></div><ul class="rows" id="h-news"></ul></div>
-<div class="band soft"><div class="head" style="margin:0"><div><h2><span data-n="jobs">8</span> open roles</h2><p style="margin-top:10px">Production, quality, research and sales, across our plants and the Mumbai office.</p></div><a class="btn" href="#careers">See open roles</a></div></div>
-</section>
-
-<section data-view="about" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d0)" aria-hidden="true"><use href="#lid"/></svg><h1>We make the medicines hospitals cannot run short of</h1><p>Antibiotics, blood pressure support, anaesthetics and fluids: used every day, and missed at once when they run out.</p></div>
-<div class="band"><div class="two" style="align-items:start"><p class="lead">Medicine House began in 1994 as a contract filler with one vial line. Today we make our own active ingredients, fill and freeze-dry them, and ship them to hospitals and distributors.</p><div class="stackp"><div><h3>Keep stock close</h3><p>Every critical care medicine has at least 90 days of finished stock in India.</p></div><div><h3>Make the hard parts ourselves</h3><p>Eleven active ingredients come from our own plant in Mysuru, so one missed shipment does not stop a line.</p></div><div><h3>Design for the bedside</h3><p>The name and strength are the largest words on every label, and look-alike names are set apart.</p></div></div></div></div>
-<div class="band soft"><div class="head"><h2>How we got here</h2></div><ol class="time" id="time"></ol></div>
-<div class="band"><div class="head"><h2>Leadership</h2></div><ul class="team" id="team"></ul></div>
-<div class="band soft"><div class="head"><h2>Where we supply</h2><p>Local partners handle registration and delivery outside India.</p></div><dl class="geo" id="geo"></dl></div>
+<div class="band"><div class="two ask"><div class="head" style="display:block;margin:0"><h2>Ask for a price</h2><p>Send the product names or catalogue codes and the quantities you need.</p><a href="#contact-product-enquiry">Write to the product team</a></div><div class="head" style="display:block;margin:0"><h2><span data-n="jobs">8</span> open roles</h2><p>Production, quality, research and sales, across our plants and the Mumbai office.</p><a href="#careers">See open roles</a></div></div></div>
 </section>
 
 <section data-view="products" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d1)" aria-hidden="true"><use href="#lid"/></svg><h1>Hospital medicines</h1><p>Search by name or class, or pick a division. For prescribing information, <a href="#contact-medical-information">contact our medical information team</a>.</p></div>
-<div class="band"><div class="chips" id="p-divs" role="group" aria-label="Division"></div>
-<div class="filter"><label for="p-q">Search medicines<input id="p-q" type="search" placeholder="Try vancomycin or antifungal" autocomplete="off"></label><label for="p-form">Form<select id="p-form"><option value="">All forms</option></select></label></div>
-<p id="p-count" role="status" style="margin-bottom:8px"></p>
-<table class="stack"><thead><tr><th>Medicine</th><th>Class</th><th>Form</th><th>Strength and size</th><th></th></tr></thead><tbody id="p-rows"></tbody></table>
-<p id="p-none" hidden>No medicine matches those filters. <button class="btn" id="p-clear" style="margin-top:14px">Clear filters</button></p></div>
+<div class="band top" id="p-top"><h1 id="p-title">Products</h1><label for="p-q">Search all products<input id="p-q" type="search" placeholder="Name or code, such as Babcock or 03-110" autocomplete="off"></label></div>
+<div class="band"><nav class="tabs" id="p-tabs" aria-label="Product ranges"></nav>
+<div id="p-index"></div>
+<div id="p-found"><div class="tally"><p id="p-count" role="status"></p><button class="tool" id="p-clear">Clear search</button></div><div class="grid" id="p-hits"></div><p id="p-none" hidden>Nothing matches that search. Try a shorter word, or the first digits of a code.</p></div>
+<div class="shop" id="p-shop"><nav class="cats" id="p-cats" aria-label="Categories"></nav><div><label class="pickcat" for="p-cat"><span id="p-catname">Category</span><select id="p-cat"></select></label><div class="tally" id="p-tally"></div><div class="grid" id="p-grid"></div></div></div>
+<div id="p-meds"><label for="p-form" style="max-width:280px;margin-bottom:14px">Form<select id="p-form"><option value="">All forms</option></select></label><table class="stack"><thead><tr><th>Medicine</th><th>Class</th><th>Form</th><th>Strength and size</th><th></th></tr></thead><tbody id="p-rows"></tbody></table><p id="p-nomeds" hidden>No medicine here comes in that form.</p><p class="cap3">For prescribing information, <a href="#contact-medical-information">contact our medical information team</a>.</p></div>
+<p class="more" id="p-morebox"><button class="btn line" id="p-more"></button></p>
+<p class="cap3" id="p-credit">Pictures, names and codes of the instruments, equipment and laparoscopy products come from the Dolphin Surgical Co. catalogues.</p></div>
+</section>
+
+<section data-view="item" hidden><div class="band" style="padding-top:clamp(18px,2.4vw,32px)" id="item"></div><div class="band" id="kin"></div></section>
+
+<section data-view="about" hidden>
+<div class="band top"><h1>Medicines, instruments and equipment for hospitals</h1><p>Antibiotics, anaesthetics, fluids, forceps and beds: used every day, and missed at once when they run out.</p></div>
+<div class="band"><div class="head" style="margin:0"></div><div class="two"><p class="lead">Medicine House began in 1994 as a contract filler with one vial line. Today we make our own active ingredients, fill and freeze-dry them, and supply hospitals and distributors with medicines, surgical instruments and equipment.</p><div class="gap"><div><h3>Keep stock close</h3><p>Every critical care medicine has at least 90 days of finished stock in India.</p></div><div><h3>Make the hard parts ourselves</h3><p>Eleven active ingredients come from our own plant in Mysuru, so one missed shipment does not stop a line.</p></div><div><h3>Design for the bedside</h3><p>The name and strength are the largest words on every medicine label, and look-alike names are set apart.</p></div></div></div></div>
+<div class="band"><div class="head"><h2>How we got here</h2></div><ol class="time" id="time"></ol></div>
+<div class="band"><div class="head"><h2>Leadership</h2></div><ul class="team" id="team"></ul></div>
+<div class="band"><div class="head"><h2>Where we supply</h2><p>Local partners handle registration and delivery outside India.</p></div><dl class="geo" id="geo"></dl></div>
 </section>
 
 <section data-view="manufacturing" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d2)" aria-hidden="true"><use href="#lid"/></svg><h1>Three plants, from active ingredient to finished vial</h1><p>We freeze-dry <span data-n="dried">12</span> of our <span data-n="products">35</span> medicines, because they would break down too quickly if they were stored as a liquid.</p></div>
-<div class="band deep" style="border-top:1px solid #ffffff2e"><h2 style="margin-bottom:8px">A 44-hour cycle turns liquid into dry powder</h2><p style="color:var(--on2);margin-bottom:22px">Shelf temperature inside the freeze-dryer, in degrees Celsius. Typical cycle, for illustration.</p>
+<div class="band top" style="align-items:center"><div class="gap"><h1>Three plants, from active ingredient to finished vial</h1><p>We freeze-dry <span data-n="dried">12</span> of our <span data-n="products">35</span> medicines, because they would break down too quickly if they were stored as a liquid.</p></div><svg class="works" viewBox="0 -10 806 612" role="img" aria-label="Glass vials on a filling line: filled, stoppered, then capped and labelled">
+<path d="M124 102c74 0 40-90 150-110" fill="none" stroke="#b9cbcf" stroke-width="8"/><rect x="376" y="20" width="22" height="524" fill="url(#metal)"/><rect x="22" y="46" width="376" height="34" rx="6" fill="url(#beam)"/>
+<rect x="90" y="74" width="38" height="58" rx="5" fill="url(#metal)"/><path d="M103 130h12v56l-4 46h-4l-4-46z" fill="url(#metal)"/><rect x="281" y="76" width="28" height="124" fill="url(#metal)"/><rect x="260" y="196" width="70" height="17" rx="5" fill="url(#beam)"/>
+<rect x="6" y="540" width="794" height="60" rx="30" fill="url(#beam)"/><rect x="16" y="551" width="774" height="38" rx="19" fill="#fbfcfc"/>
+<g fill="#12333b" opacity=".12"><ellipse cx="124" cy="541" rx="84" ry="5"/><ellipse cx="310" cy="541" rx="84" ry="5"/><ellipse cx="496" cy="541" rx="84" ry="5"/><ellipse cx="682" cy="541" rx="84" ry="5"/></g>
+<g transform="translate(36 215.500) scale(1.22)"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="200" width="120" height="80" fill="url(#liquid)"/><ellipse cx="60" cy="200" rx="56" ry="6" fill="#f4fafa"/></g><rect x="58.500" y="14" width="3" height="186" fill="#c4dade"/><use href="#shine"/></g>
+<g transform="translate(222 215.500) scale(1.22)"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="140" width="120" height="140" fill="url(#liquid)"/><ellipse cx="60" cy="140" rx="56" ry="6" fill="#f4fafa"/></g><use href="#shine"/><use href="#bung"/></g>
+<g transform="translate(408 215.500) scale(1.22)" style="--c:#3f7682"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><path d="M0 212q60-10 120 0v60H0z" fill="#fff"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="162" font-size="14.500">Pantoprazole</text><text x="26" y="180" font-size="14">40 mg</text></g>
+<g transform="translate(594 215.500) scale(1.22)" style="--c:#c39a45"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="120" width="120" height="160" fill="url(#liquid)"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="162" font-size="14.500">Rocuronium</text><text x="26" y="180" font-size="14">50 mg/5 mL</text></g>
+<text class="sign" x="109" y="578" text-anchor="middle">Fill</text><text class="sign" x="295" y="578" text-anchor="middle">Stopper</text><text class="sign" x="574" y="578" text-anchor="middle">Cap and label</text>
+</svg></div>
+<div class="band"><div class="head"><h2>A 44-hour cycle turns liquid into dry powder</h2><p>Shelf temperature inside the freeze-dryer, in degrees Celsius. Typical cycle, for illustration.</p></div>
 <svg id="dry" role="img" aria-label="Line chart of shelf temperature over 44 hours: down to minus 45 degrees, held at minus 20 under vacuum, then up to 25"></svg>
-<div class="three"><div><h3>Freeze</h3><p>The solution freezes solid at −45 °C.</p></div><div><h3>Primary drying</h3><p>Under vacuum, the ice turns straight to vapour and leaves a dry cake.</p></div><div><h3>Secondary drying</h3><p>Gentle heat removes most of the water still bound to the cake.</p></div></div>
+<div class="three steps3"><div><h3>Freeze</h3><p>The solution freezes solid at −45 °C.</p></div><div><h3>Primary drying</h3><p>Under vacuum, the ice turns straight to vapour and leaves a dry cake.</p></div><div><h3>Secondary drying</h3><p>Gentle heat removes most of the water still bound to the cake.</p></div></div>
 <details><summary>Show the numbers</summary><table style="max-width:460px"><thead><tr><th>Hour</th><th>Shelf temperature</th></tr></thead><tbody id="dry-t"></tbody></table></details></div>
 <div class="band"><div class="head"><h2>Where we make them</h2></div><div class="three" id="plants"></div></div>
-<div class="band soft"><div class="head"><h2>Six checks before a batch leaves</h2></div><div class="checks" id="checks"></div></div>
+<div class="band"><div class="head"><h2>Six checks before a batch leaves</h2></div><div class="checks" id="checks"></div></div>
 </section>
 
 <section data-view="research" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d3)" aria-hidden="true"><use href="#lid"/></svg><h1>Safer ways to give medicines hospitals already use</h1><p>Our scientists in Mysuru work on forms that save steps at the bedside or need fewer injections.</p></div>
-<div class="band soft"><div class="two"><svg data-bag id="bag" class="bag" data-s="0" viewBox="0 0 300 440" role="img" aria-label="Dual-chamber infusion bag"></svg><div><h2>How the <span class="nb">dual-chamber</span> bag works</h2><div class="chips" id="steps" role="group" aria-label="Stage" style="margin-block:22px"></div><p class="lead" id="step-t" role="status" style="min-height:5.8em"></p></div></div></div>
+<div class="band top"><h1>Safer ways to give medicines hospitals already use</h1><p>Our scientists in Mysuru work on forms that save steps at the bedside or need fewer injections.</p></div>
+<div class="band"><div class="head" style="margin:0"></div><div class="two mid"><svg data-bag id="bag" class="bag" data-s="0" viewBox="0 0 300 440" role="img" aria-label="Dual-chamber infusion bag"></svg><div><h2>How the <span class="nb">dual-chamber</span> bag works</h2><div class="chips" id="steps" role="group" aria-label="Stage" style="margin-block:18px"></div><p class="lead" id="step-t" role="status" style="min-height:5.8em"></p></div></div></div>
 <div class="band"><div class="head"><h2>Pipeline, from development to sale</h2><p>The five stages are development, scale-up, stability testing, filing and sale.</p></div><ul class="pipe" id="pipe"></ul></div>
 </section>
 
 <section data-view="investors" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d5)" aria-hidden="true"><use href="#lid"/></svg><h1>Revenue rose 14.5% to ₹742 crore</h1><p>Year to March 2026. Operating margin was 18.2% and exports made up 31% of sales. Sample figures, for layout only.</p></div>
-<div class="band"><div class="two" style="align-items:start"><div><h2 style="font-size:25px;margin-bottom:22px">Revenue by year, ₹ crore</h2><div class="cols" id="cols"></div><div class="yrs" id="yrs"></div><p class="cap3">Years end on 31 March.</p></div><div><h2 style="font-size:25px;margin-bottom:22px">Share of revenue by division, 2026</h2><div id="split"></div></div></div></div>
-<div class="band soft"><div class="two" style="align-items:start"><div><h2 style="font-size:27px;margin-bottom:16px">Quarterly results</h2><table><thead><tr><th>Quarter</th><th class="num">₹ crore</th><th class="num">Growth</th><th class="num">Margin</th></tr></thead><tbody id="qtr"></tbody></table><p class="cap3">Growth is against the same quarter a year earlier. Margin is operating margin.</p></div><div><h2 style="font-size:27px;margin-bottom:16px">Dates for investors</h2><ul class="rows cal" id="cal"></ul><p style="margin-top:18px">Questions about shares or results? <a href="#contact-investors">Write to investor relations</a>.</p></div></div></div>
+<div class="band top"><h1>Revenue rose 14.5% to ₹742 crore</h1><p>Year to March 2026. Operating margin was 18.2% and exports made up 31% of sales. Sample figures, for layout only.</p></div>
+<div class="band"><div class="head" style="margin:0"></div><div class="two"><div><h2 class="h27">Revenue by year, ₹ crore</h2><div class="cols" id="cols"></div><div class="yrs" id="yrs"></div><p class="cap3">Years end on 31 March.</p></div><div><h2 class="h27">Medicine sales by division, 2026</h2><div id="split"></div></div></div></div>
+<div class="band"><div class="head" style="margin:0"></div><div class="two"><div><h2 class="h27">Quarterly results</h2><table><thead><tr><th>Quarter</th><th class="num">₹ crore</th><th class="num">Growth</th><th class="num">Margin</th></tr></thead><tbody id="qtr"></tbody></table><p class="cap3">Growth is against the same quarter a year earlier. Margin is operating margin.</p></div><div><h2 class="h27">Dates for investors</h2><ul class="rows cal" id="cal"></ul><p style="margin-top:18px">Questions about shares or results? <a href="#contact-investors">Write to investor relations</a>.</p></div></div></div>
 </section>
 
 <section data-view="news" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d4)" aria-hidden="true"><use href="#lid"/></svg><h1>News</h1><p>Results, plants, products and people. Journalists can <a href="#contact-media">contact the press office</a>.</p></div>
-<div class="band"><div class="chips" id="n-topics" role="group" aria-label="Topic" style="margin-bottom:26px"></div><div class="news" id="n-list"></div></div>
+<div class="band top"><h1>News</h1><p>Results, plants, products and people. Journalists can <a href="#contact-media">contact the press office</a>.</p></div>
+<div class="band"><div class="chips" id="n-topics" role="group" aria-label="Topic" style="margin-bottom:22px"></div><div class="news" id="n-list"></div></div>
 </section>
 
 <section data-view="careers" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d2)" aria-hidden="true"><use href="#lid"/></svg><h1>Work on medicines people need today</h1><p>New production staff spend three weeks learning gowning and sterile technique before they enter a filling room.</p></div>
-<div class="band"><div class="chips" id="j-places" role="group" aria-label="Location" style="margin-bottom:26px"></div><ul class="rows jobs" id="j-list"></ul></div>
+<div class="band top"><h1>Work on medicines people need today</h1><p>New production staff spend three weeks learning gowning and sterile technique before they enter a filling room.</p></div>
+<div class="band"><div class="chips" id="j-places" role="group" aria-label="Location" style="margin-bottom:22px"></div><ul class="rows jobs" id="j-list"></ul></div>
 </section>
 
 <section data-view="contact" hidden>
-<div class="band deep top"><svg class="cap" style="--c:var(--d0)" aria-hidden="true"><use href="#lid"/></svg><h1>Contact us</h1><p>Pick a subject and your message goes to the right team.</p></div>
-<div class="band"><div class="two" style="align-items:start"><form id="form" novalidate>
+<div class="band top"><h1>Contact us</h1><p>Pick a subject and your message goes to the right team.</p></div>
+<div class="band"><div class="head" style="margin:0"></div><div class="two"><form id="form" novalidate>
 <label for="c-type">Subject<select id="c-type"></select></label><p class="warn" id="c-warn" hidden>If someone is unwell now, contact a doctor or the emergency services first.</p>
 <label for="c-name">Your name<input id="c-name" autocomplete="name"></label><label for="c-email">Email<input id="c-email" type="email" autocomplete="email"></label><label for="c-org">Hospital or company, if any<input id="c-org" autocomplete="organization"></label><label for="c-msg">Message<textarea id="c-msg"></textarea></label>
 <div><button class="btn">Send message</button></div><p class="done" id="c-done" role="status"></p></form>
-<div class="stackp"><div><h3>Head office</h3><address>Medicine House, 12 Sample Road, Mumbai, India<br>+91 22 5550 0142<br>hello@medicinehouse.example</address></div><div><h3>Plants</h3><p>Vadodara, Gujarat<br>Visakhapatnam, Andhra Pradesh<br>Mysuru, Karnataka</p></div><div><h3>Reporting a side effect or a fault</h3><p>Tell us the medicine, the batch number on the label and what happened. You do not need to be sure that the medicine caused it.</p><p style="margin-top:10px"><a href="#contact-adverse-event">Report a side effect</a><br><a href="#contact-product-complaint">Report a product fault</a></p></div></div></div></div>
+<div class="gap"><div><h3>Head office</h3><address>Medicine House, 12 Sample Road, Mumbai, India<br>+91 22 5550 0142<br>hello@medicinehouse.example</address></div><div><h3>Plants</h3><p>Vadodara, Gujarat<br>Visakhapatnam, Andhra Pradesh<br>Mysuru, Karnataka</p></div><div><h3>Reporting a side effect or a fault</h3><p>Tell us the product, the batch number on the label and what happened. You do not need to be sure that the product caused it.</p><p style="margin-top:10px"><a href="#contact-adverse-event">Report a side effect</a><br><a href="#contact-product-complaint">Report a product fault</a></p></div></div></div></div>
 </section>
 </main>
 
 <footer><div class="cols4"><div><a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>Medicine House</a><address>12 Sample Road, Mumbai, India<br>+91 22 5550 0142<br>hello@medicinehouse.example</address></div>
+<div><h3>Products</h3><ul id="f-ranges"></ul></div>
 <div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#manufacturing">Manufacturing</a></li><li><a href="#research">Research</a></li><li><a href="#investors">Investors</a></li><li><a href="#news">News</a></li><li><a href="#careers">Careers</a></li></ul></div>
-<div><h3>Products</h3><ul id="f-divs"></ul></div>
 <div><h3>Help and safety</h3><ul><li><a href="#contact-medical-information">Medical information</a></li><li><a href="#contact-adverse-event">Report a side effect</a></li><li><a href="#contact-product-complaint">Report a product fault</a></li><li><a href="#contact">Contact us</a></li></ul></div></div>
 <p class="end">© 2026 Medicine House. General information only, not medical advice.</p></footer>
 
-<dialog id="finder" aria-label="Search the site"><div class="row"><label for="s-q">Search the site<input id="s-q" type="search" autocomplete="off"></label><button class="tool" id="s-x" style="min-height:48px">Close</button></div><ul id="s-list" style="margin-top:12px"></ul><p id="s-none" hidden style="margin-top:16px">Nothing found. Try a medicine name, or a place such as Mysuru.</p></dialog>
+<dialog id="finder" aria-label="Search the site"><div class="row"><label for="s-q">Search the site<input id="s-q" type="search" autocomplete="off"></label><button class="tool" id="s-x" style="min-height:48px">Close</button></div><ul id="s-list" style="margin-top:12px"></ul><p id="s-none" hidden style="margin-top:16px">Nothing found. Try a product name, a code, or a place such as Mysuru.</p></dialog>
 <div id="tip" hidden></div>
 
+<script src="products.js"></script>
 <script>
 {
-/* ---------- Site content: edit these lists ---------- */
-const D=[ // divisions: name, description (colour = --d0 to --d5 in the CSS)
+/* ---------- Site content: edit these lists. Instruments, equipment and laparoscopy products are in products.js. ---------- */
+const RANGES=[ // product ranges: address, name, description, picture inside the img folder
+['instruments','General instruments','Scissors, forceps, retractors and needle holders, with bone, eye, ear and dental instruments.','instruments/gelpi-loktite-self-retaining-retractor.webp'],
+['equipment','Equipment','Theatre tables and lights, monitors, ventilators, sterilisers, beds, trolleys and home care.','equipment/aster-4-theatre-light.webp'],
+['laparoscopy','Laparoscopy','Trocars, graspers, scissors, clip applicators and bipolar instruments, with paediatric sizes.','laparoscopy/magnetic-trocar-and-cannula-plain.webp'],
+['medicines','Medicines','Injectables, infusions and nutrition for intensive care, infection, anaesthesia and fertility.']];
+const D=[ // medicine divisions: name, description
 ['Critical care','Blood pressure, heart rhythm, clotting and stomach protection in intensive care.'],
 ['Anti-infectives','Antibiotics and antifungals for serious hospital infections.'],
 ['Anaesthesia','Induction, sedation, muscle relaxation, reversal and nerve block.'],
 ['Neurology','Seizure control, and botulinum toxin for muscle conditions.'],
 ['Fertility','Hormone injections used in IVF cycles.'],
 ['Fluids and nutrition','Drip fluids and feeding solutions, supplied in bags.']];
-const P=[ // products: name, class, form, strength, division
+const P=[ // medicines: name, class, form, strength, division
 ['Noradrenaline','Vasopressor','Ampoule','1 mg/mL, 2 mL and 4 mL',0],['Vasopressin','Vasopressor','Ampoule','20 IU/mL, 1 mL',0],['Esmolol','Beta blocker','Liquid vial','10 mg/mL, 10 mL',0],['Amiodarone','Antiarrhythmic','Ampoule','50 mg/mL, 3 mL',0],['Heparin sodium','Anticoagulant','Liquid vial','5,000 IU/mL, 5 mL',0],['Pantoprazole','Proton pump inhibitor','Freeze-dried vial','40 mg',0],
 ['Vancomycin','Glycopeptide antibiotic','Freeze-dried vial','500 mg and 1 g',1],['Teicoplanin','Glycopeptide antibiotic','Freeze-dried vial','200 mg and 400 mg',1],['Tigecycline','Glycylcycline antibiotic','Freeze-dried vial','50 mg',1],['Meropenem','Carbapenem antibiotic','Powder vial','500 mg and 1 g',1],['Meropenem with diluent','Carbapenem antibiotic','Dual-chamber bag','1 g with 50 mL',1],['Colistimethate sodium','Polymyxin antibiotic','Freeze-dried vial','1 MIU and 2 MIU',1],['Azithromycin','Macrolide antibiotic','Freeze-dried vial','500 mg',1],['Caspofungin','Echinocandin antifungal','Freeze-dried vial','50 mg and 70 mg',1],['Liposomal amphotericin B','Polyene antifungal','Freeze-dried vial','50 mg',1],
 ['Propofol','Intravenous anaesthetic','Emulsion vial','10 mg/mL, 20 mL and 50 mL',2],['Dexmedetomidine','Sedative','Liquid vial','100 mcg/mL, 2 mL',2],['Rocuronium','Muscle relaxant','Liquid vial','10 mg/mL, 5 mL',2],['Atracurium','Muscle relaxant','Ampoule','10 mg/mL, 2.5 mL',2],['Sugammadex','Relaxant reversal','Liquid vial','100 mg/mL, 2 mL and 5 mL',2],['Bupivacaine','Local anaesthetic','Liquid vial','5 mg/mL, 20 mL',2],
@@ -271,7 +308,7 @@ const Q=[['Jul to Sep 2026',211,182,18.9],['Apr to Jun 2026',198,171,18.3],['Jan
 const CAL=[['2027-02-05','Results for October to December 2026'],['2027-05-21','Full-year results'],['2027-08-20','Annual general meeting']];
 const N=[ // news: date, topic, headline, paragraphs
 ['2026-12-09','Plants','Second freeze-drying hall opens in Vadodara',['The new hall adds 18 million freeze-dried vials a year and takes the site to 48 million. It holds four freeze-dryers that load and unload without anyone entering the sterile area.','Vancomycin and pantoprazole move into the new hall first. The older hall then closes for six weeks of planned maintenance in March 2027.']],
-['2026-11-06','Results','Second-quarter revenue up 15.9% to ₹211 crore',['Anti-infectives and critical care brought in more than half of sales in the quarter to September 2026. Operating margin was 18.9%.','The company still expects growth of 14% to 16% for the year to March 2027.']],
+['2026-11-06','Results','Second-quarter revenue up 15.9% to ₹211 crore',['Anti-infectives and critical care brought in more than half of medicine sales in the quarter to September 2026. Operating margin was 18.9%.','The company still expects growth of 14% to 16% for the year to March 2027.']],
 ['2026-10-14','Products','First dual-chamber bag reaches hospitals',['The bag holds 1 g of meropenem and its diluent in separate chambers. Staff squeeze the bag to open the seal, wait for the powder to dissolve, and hang it.','A second bag, holding cefazolin, has been filed for approval.']],
 ['2026-09-02','Community','Antibiotic workshops reach 60 hospitals',['Pharmacists and infection specialists met over four months to review how their hospitals choose, dose and stop antibiotics.','The next round starts in January 2027. Hospitals can ask to join through the contact page.']],
 ['2026-07-18','Plants','Visakhapatnam moves to wind and solar power',['The bag plant now buys 70% of its electricity from a wind and solar park in Andhra Pradesh, up from 25% last year.']],
@@ -281,39 +318,82 @@ const J=[['Sterile production supervisor','Production','Vadodara'],['Quality ass
 const TYPES={'Product enquiry':'the product team','Medical information':'the medical information team','Adverse event':'the drug safety team','Product complaint':'the quality team','Investors':'investor relations','Careers':'the hiring team','Media':'the press office','Something else':'the front desk'};
 const F=[[0,5],[1,5],[4,-45],[8,-45],[11,-20],[32,-20],[36,25],[44,25]],PH=[['Freeze',0,8],['Primary drying',8,32],['Secondary drying',32,44]];
 const STEPS=[['As supplied','Powder and diluent sit in separate chambers, so the medicine stays dry and keeps its shelf life.'],['Seal opened','Pressing the upper chamber opens the seal, and the diluent runs into the powder.'],['Ready to hang','Once the powder has dissolved, the bag goes straight onto the drip stand. Nothing was drawn up with a needle.']];
+const BAG=`<path d="M62 14h176q18 0 19 18l15 322q1 22-21 22H49q-22 0-21-22L43 32q1-18 19-18z" fill="#f8fbfb"/><g class="up"><path d="M47 76q103 12 206 0l7 138H40z" fill="#bcd8dc"/><path d="M47 76q103 12 206 0l.6 11q-103 12-207 0z" fill="#e2f0f1"/></g><path class="mix" d="M47 92q103 12 206 0l12 254q0 16-16 16H51q-16 0-16-16z" fill="#c9e0e3"/><g class="pow"><path d="M37 352q22-72 113-72t113 72q0 10-14 10H51q-14 0-14-10z" fill="#fff" stroke="#cfdcde" stroke-width="2"/><path d="M96 330q54-22 108 0" fill="none" stroke="#e1eaeb" stroke-width="5" stroke-linecap="round"/></g><g class="seal"><path d="M39 214h222v18H38z" fill="#3f7682"/><path d="M50 223h200" stroke="#dbe9eb" stroke-width="3" stroke-dasharray="7 7"/></g><path d="M62 14h176q18 0 19 18l15 322q1 22-21 22H49q-22 0-21-22L43 32q1-18 19-18z" fill="none" stroke="#9db9bf" stroke-width="3"/><path d="M212 18h26q15 0 16 14l15 322q0 19-19 19h-26q8-180-12-355z" fill="#12333b" opacity=".1"/><rect x="58" y="96" width="9" height="100" rx="4.500" fill="#fff" opacity=".85"/><circle cx="150" cy="42" r="11" fill="#12333b" opacity=".45"/><path d="M90 376h26v30H90zM184 376h26v30h-26z" fill="#d5e6e9"/><rect x="84" y="402" width="38" height="24" rx="6" fill="#3f7682"/><rect x="178" y="402" width="38" height="24" rx="6" fill="#3f7682"/><text x="150" y="130" text-anchor="middle" font-size="21">Meropenem 1 g</text><g text-anchor="middle" font-size="14.500"><text x="150" y="154" style="font-weight:500">with 50 mL of</text><text x="150" y="173" style="font-weight:500">sodium chloride 0.9%</text></g>`;
 
 /* ---------- Helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const put=(s,h)=>{$(s).innerHTML=h},slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 const day=d=>{const[y,m,n]=d.split('-');return new Date(y,m-1,n).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
-const cap=i=>`<svg class="cap" style="--c:var(--d${i})" aria-hidden="true"><use href="#lid"/></svg>`;
-const minus=n=>String(n).replace('-','−'),sum=a=>a.reduce((x,y)=>x+y,0);
-const chips=(box,names,on,pick,icon)=>{put(box,names.map((n,i)=>`<button type="button" aria-pressed="${i===on}">${icon&&i?cap(i-1):''}${n}</button>`).join(''));$$(box+' button').forEach((b,i)=>b.onclick=()=>pick(i))};
+const minus=n=>String(n).replace('-','−'),sum=a=>a.reduce((x,y)=>x+y,0),many=(n,w)=>`${n.toLocaleString('en-IN')} ${w}${n===1?'':'s'}`;
+const chips=(box,names,on,pick)=>{put(box,names.map((n,i)=>`<button type="button" aria-pressed="${i===on}">${n}</button>`).join(''));$$(box+' button').forEach((b,i)=>b.onclick=()=>pick(i))};
+
+/* ---------- Catalogue: groups and search over products.js ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'");
+const rname=r=>RANGES.find(x=>x[0]===r)[1],KIN={},ID=new Map();
+const CAT=(window.CATALOGUE||[]).map(p=>({codes:[],specs:[],note:'',...p}));
+for(const p of CAT){ID.set(p.id,p);const k=KIN[p.range]??=new Map();k.has(p.cat)?k.get(p.cat).push(p):k.set(p.cat,[p]);
+const c=p.codes.map(x=>x[0]).join(' ');p.nm=norm(p.name);p.hay=norm([p.name,p.also||'',p.note,p.cat,rname(p.range),p.codes.flat().join(' '),c.replace(/-/g,'')].join(' '))}
+KIN.medicines=new Map(D.map((d,i)=>[d[0],P.filter(p=>p[4]===i)]));
+const words=q=>norm(q).split(/\s+/).filter(Boolean);
+const find=q=>{const w=words(q),f=norm(q).trim();return CAT.filter(p=>w.every(x=>p.hay.includes(x))).map(p=>[p.nm.startsWith(f)||p.codes.some(c=>norm(c[0]).startsWith(f))?0:p.nm.includes(f)?1:w.every(x=>p.nm.includes(x))?2:3,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+const findMed=q=>{const w=words(q);return P.filter(p=>{const h=norm([p[0],p[1],p[2],D[p[4]][0],'medicines'].join(' '));return w.every(x=>h.includes(x))})};
+const pic=p=>p.img?`<img src="img/${esc(p.img)}" alt="" loading="lazy" decoding="async">`:'Picture to follow';
+const card=p=>`<a href="#item-${esc(p.id)}"><span class="pic${p.img?'':' none'}">${pic(p)}</span><b>${esc(p.name)}</b>${p.note?`<small>${esc(p.note)}</small>`:''}${p.codes.length?`<small>${p.codes.length>1?p.codes.length+' codes':esc(p.codes[0][0])}</small>`:''}</a>`;
+const VIAL=(x,y,k,c,a,b)=>`<g transform="translate(${x} ${y}) scale(${k})" style="--c:${c}"><use href="#body" fill="url(#glass)"/><g clip-path="url(#inside)"><rect y="120" width="120" height="160" fill="url(#liquid)"/></g><use href="#tag"/><use href="#shine"/><use href="#crimp"/><text x="26" y="166" font-size="16">${a}</text><text x="26" y="185" font-size="14">${b}</text></g>`;
+const VIALS=`<svg viewBox="0 0 320 290" aria-hidden="true"><ellipse cx="160" cy="277" rx="140" ry="5" fill="#12333b" opacity=".08"/>${VIAL(10,63,.8,'#c39a45','Heparin','5 mL')}${VIAL(214,63,.8,'#9fb9bf','Esmolol','10 mL')}${VIAL(100,8,1,'#3f7682','Propofol','20 mL')}</svg>`;
+const rpic=r=>r[3]?`<img src="img/${r[3]}" alt="" decoding="async">`:VIALS;
 
 /* ---------- Home and shared ---------- */
-const n={products:P.length,countries:sum(G.map(g=>g[1].length)),units:sum(PL.map(p=>p[3][2])),dried:P.filter(p=>p[2]==='Freeze-dried vial').length,people:(sum(PL.map(p=>p[4]))+OFFICE).toLocaleString('en-IN'),jobs:J.length};
+const n={items:CAT.length,products:P.length,countries:sum(G.map(g=>g[1].length)),plants:PL.length,units:sum(PL.map(p=>p[3][2])),dried:P.filter(p=>p[2]==='Freeze-dried vial').length,people:(sum(PL.map(p=>p[4]))+OFFICE).toLocaleString('en-IN'),jobs:J.length};
 $$('[data-n]').forEach(e=>e.textContent=n[e.dataset.n]);
-put('#divs',D.map((d,i)=>`<a href="#products-${slug(d[0])}">${cap(i)}<div><h3>${d[0]}</h3><p>${d[1]}</p><small>${P.filter(p=>p[4]===i).length} medicines</small></div></a>`).join(''));
-put('#f-divs',D.map(d=>`<li><a href="#products-${slug(d[0])}">${d[0]}</a></li>`).join(''));
+const total=r=>sum([...KIN[r].values()].map(l=>l.length)),unit=r=>r==='medicines'?'medicine':'product';
+put('#h-ranges',RANGES.map(r=>`<a href="#products-${r[0]}"><span class="pic">${rpic(r)}</span><h3>${r[1]}</h3><p>${r[2]}</p><small class="mute">${many(total(r[0]),unit(r[0]))}</small></a>`).join(''));
+put('#f-ranges',RANGES.map(r=>`<li><a href="#products-${r[0]}">${r[1]}</a></li>`).join(''));
 put('#h-news',N.slice(0,3).map(x=>`<li><time datetime="${x[0]}">${day(x[0])}</time><a href="#news-${slug(x[2])}">${x[2]}</a><small>${x[1]}</small></li>`).join(''));
-$$('[data-bag]').forEach(s=>s.innerHTML=`<path d="M62 14h176q18 0 19 18l15 322q1 22-21 22H49q-22 0-21-22L43 32q1-18 19-18z" fill="#f4fcfc"/><g class="up"><path d="M47 76q103 12 206 0l7 138H40z" fill="#83d2de"/><path d="M47 76q103 12 206 0l.6 11q-103 12-207 0z" fill="#d3f4f7"/></g><path class="mix" d="M47 92q103 12 206 0l12 254q0 16-16 16H51q-16 0-16-16z" fill="#a3dee6"/><g class="pow"><path d="M37 352q22-72 113-72t113 72q0 10-14 10H51q-14 0-14-10z" fill="#fff" stroke="#c5dade" stroke-width="2"/><path d="M96 330q54-22 108 0" fill="none" stroke="#dbe8ea" stroke-width="5" stroke-linecap="round"/></g><g class="seal"><path d="M39 214h222v18H38z" fill="#0f6f88"/><path d="M50 223h200" stroke="#8fd0dc" stroke-width="3" stroke-dasharray="7 7"/></g><path d="M62 14h176q18 0 19 18l15 322q1 22-21 22H49q-22 0-21-22L43 32q1-18 19-18z" fill="none" stroke="#7fb0ba" stroke-width="3"/><path d="M212 18h26q15 0 16 14l15 322q0 19-19 19h-26q8-180-12-355z" fill="#07404f" opacity=".1"/><rect x="58" y="96" width="9" height="100" rx="4.500" fill="#fff" opacity=".85"/><circle cx="150" cy="42" r="11" fill="#07404f" opacity=".45"/><path d="M90 376h26v30H90zM184 376h26v30h-26z" fill="#d5e6e9"/><rect x="84" y="402" width="38" height="24" rx="6" fill="#0f6f88"/><rect x="178" y="402" width="38" height="24" rx="6" fill="#0f6f88"/><text x="150" y="130" text-anchor="middle" font-size="21">Meropenem 1 g</text><g text-anchor="middle" font-size="14.500"><text x="150" y="154" style="font-weight:500">with 50 mL of</text><text x="150" y="173" style="font-weight:500">sodium chloride 0.9%</text></g>`);
+$$('[data-bag]').forEach(s=>s.innerHTML=BAG);
 
 /* ---------- About ---------- */
 put('#time',T.map(t=>`<li><b>${t[0]}</b>${t[1]}</li>`).join(''));
-put('#team',L.map((p,i)=>`<li><span class="ini" style="--c:var(--d${i})" aria-hidden="true">${p[0].split(' ').map(w=>w[0]).join('')}</span><div><h3>${p[0]}</h3><b>${p[1]}</b><p>${p[2]}</p></div></li>`).join(''));
+put('#team',L.map(p=>`<li><span class="ini" aria-hidden="true">${p[0].split(' ').map(w=>w[0]).join('')}</span><div><h3>${p[0]}</h3><b>${p[1]}</b><p>${p[2]}</p></div></li>`).join(''));
 put('#geo',G.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1].join(', ')}</dd></div>`).join(''));
 
 /* ---------- Products ---------- */
-let div=-1;
-$('#p-form').insertAdjacentHTML('beforeend',[...new Set(P.map(p=>p[2]))].sort().map(f=>`<option>${f}</option>`).join(''));
-const list=()=>{const q=$('#p-q').value.trim().toLowerCase(),f=$('#p-form').value;
-const r=P.filter(p=>(div<0||p[4]===div)&&(!f||p[2]===f)&&(!q||(p[0]+' '+p[1]+' '+p[2]+' '+D[p[4]][0]).toLowerCase().includes(q)));
-$$('#p-divs button').forEach((b,i)=>b.setAttribute('aria-pressed',i-1===div));
-$('#p-count').textContent=r.length+(r.length===1?' medicine':' medicines');$('#p-none').hidden=r.length>0;$('table.stack').hidden=!r.length;
-put('#p-rows',r.map(p=>`<tr><td>${cap(p[4])}${p[0]}</td><td data-l="Class">${p[1]}</td><td data-l="Form">${p[2]}</td><td data-l="Strength">${p[3]}</td><td><a href="#contact-${slug(p[0])}" aria-label="Enquire about ${p[0]}">Enquire</a></td></tr>`).join(''))};
-chips('#p-divs',['All',...D.map(d=>d[0])],0,i=>{div=i-1;list()},true);
-$('#p-q').oninput=$('#p-form').onchange=list;
-const clear=()=>{div=-1;$('#p-q').value='';$('#p-form').value='';list()};$('#p-clear').onclick=clear;
+const STEP=48,SH={r:'',c:'',n:STEP}; // open range, open category, how many cards are shown
+const q=$('#p-q'),form=$('#p-form');
+put('#p-index',RANGES.map(r=>`<div class="shelf"><a class="pic" href="#products-${r[0]}" tabindex="-1" aria-hidden="true">${rpic(r)}</a><div><h2><a href="#products-${r[0]}">${r[1]}</a></h2><p>${r[2]}</p></div><ul>${[...KIN[r[0]]].map(([c,l])=>`<li><a href="#products-${r[0]}-${slug(c)}">${esc(c)}<small>${l.length}</small></a></li>`).join('')}</ul></div>`).join(''));
+form.insertAdjacentHTML('beforeend',[...new Set(P.map(p=>p[2]))].sort().map(f=>`<option>${f}</option>`).join(''));
+const rows=l=>put('#p-rows',l.map(p=>`<tr><td>${p[0]}</td><td data-l="Class">${p[1]}</td><td data-l="Form">${p[2]}</td><td data-l="Strength">${p[3]}</td><td><a href="#contact-${slug(p[0])}" aria-label="Enquire about ${p[0]}">Enquire</a></td></tr>`).join(''));
+const stock=()=>{const s=q.value.trim(),{r,c}=SH,med=r==='medicines'&&!s,hits=s?find(s):[],meds=s?findMed(s):[];
+(s?$('#p-found'):$('#p-grid').parentNode).append($('#p-meds'),$('#p-morebox'));
+$('#p-index').hidden=!!(s||r);$('#p-found').hidden=!s;$('#p-shop').hidden=!!s||!r||med;$('#p-meds').hidden=!(med||meds.length);$('label[for=p-form]').hidden=!med;$('#p-credit').hidden=med||!!s&&!hits.length;
+$('#p-title').textContent=s||!r?'Products':rname(r);
+put('#p-tabs',[['','All products'],...RANGES].map(x=>`<a href="#products${x[0]&&'-'+x[0]}"${!s&&x[0]===r?' aria-current="page"':''}>${x[1]}</a>`).join(''));const on=$('#p-tabs [aria-current]');if(on)$('#p-tabs').scrollLeft=on.offsetLeft-$('#p-tabs').offsetLeft-24;
+let all=hits;
+if(s){$('#p-count').textContent=`${many(hits.length+meds.length,'product')} for “${s}”`;$('#p-none').hidden=hits.length+meds.length>0;put('#p-hits',hits.slice(0,SH.n).map(card).join(''));$('#p-nomeds').hidden=true;$('#p-meds .stack').hidden=false;rows(meds)}
+else if(r){const k=[...KIN[r]],pick=k.find(x=>slug(x[0])===c),opts=[['',med?'All medicines':'All categories',total(r)],...k.map(([x,l])=>['-'+slug(x),x,l.length])],at=pick?'-'+c:'';
+if(med){const f=form.value,l=(pick?pick[1]:P).filter(p=>!f||p[2]===f);rows(l);$('#p-nomeds').hidden=l.length>0;$('#p-meds .stack').hidden=!l.length;$('#p-shop').hidden=false}
+else{all=pick?pick[1]:k.flatMap(x=>x[1]);let was='';$('#p-grid').style.setProperty('--ar',r==='instruments'?'4/5':r==='laparoscopy'?'4/3':'1');
+SH.n=Math.min(SH.n,all.length);while(!pick&&SH.n<all.length&&all[SH.n].cat===all[SH.n-1].cat)SH.n++; // never cut a category in two
+put('#p-grid',all.slice(0,SH.n).map(p=>{const h=!pick&&p.cat!==was?`<h2 class="sub">${esc(p.cat)}</h2>`:'';was=p.cat;return h+card(p)}).join(''))}
+$('#p-grid').hidden=med;$('#p-catname').textContent=med?'Division':'Category';
+put('#p-cats',opts.map(o=>`<a href="#products-${r}${o[0]}"${o[0]===at?' aria-current="page"':''}><span>${esc(o[1])}</span><small>${o[2]}</small></a>`).join(''));
+put('#p-cat',opts.map(o=>`<option value="${o[0]}"${o[0]===at?' selected':''}>${esc(o[1])} (${o[2]})</option>`).join(''));
+put('#p-tally',pick?`<h2>${esc(pick[0])}</h2><p class="mute">${med?D.find(d=>d[0]===pick[0])[1]:many(pick[1].length,'product')}</p>`:`<p class="mute">${RANGES.find(x=>x[0]===r)[2]}</p>`)}
+const left=(s||r&&!med)?all.length-SH.n:0;$('#p-morebox').hidden=left<=0;$('#p-more').textContent=`Show ${Math.min(left,STEP)} more of ${left}`};
+q.oninput=()=>{SH.n=STEP;stock()};form.onchange=stock;$('#p-clear').onclick=()=>{q.value='';SH.n=STEP;stock();q.focus()};
+$('#p-more').onclick=()=>{const g=$('#p-found').hidden?'#p-grid':'#p-hits',k=$$(g+' a').length;SH.n+=STEP;stock();$$(g+' a')[k]?.focus({preventScroll:true})};
+$('#p-cat').onchange=e=>{location.hash=`products-${SH.r}${e.target.value}`};
+
+/* ---------- One product ---------- */
+const item=p=>{const l=KIN[p.range].get(p.cat),i=l.indexOf(p),home=`#products-${p.range}`,cat=home+'-'+slug(p.cat),a=l[(i+l.length-1)%l.length],z=l[(i+1)%l.length],sz=p.codes.some(c=>c[1]),ty=p.codes.some(c=>c[2]);
+put('#item',`<div class="crumbs"><a href="#products">Products</a><a href="${home}">${rname(p.range)}</a><a href="${cat}" data-back>${esc(p.cat)}</a>${l.length>1?`<span class="turn"><a href="#item-${esc(a.id)}" aria-label="Previous: ${esc(a.name)}">Previous</a><a href="#item-${esc(z.id)}" aria-label="Next: ${esc(z.name)}">Next</a></span>`:''}</div>
+<div class="item"><div class="frame pic${p.img?'':' none'}">${p.img?`<img src="img/${esc(p.img)}" alt="${esc(p.name)}">`:'Picture to follow'}</div><div><h1>${esc(p.name).replace(/\S+-\S+/g,'<span class="nb">$&</span>')}</h1>${p.note?`<p class="lead mute">${esc(p.note)}</p>`:''}
+${p.codes.length?`<table><thead><tr><th>Catalogue code</th>${sz?'<th>Size</th>':''}${ty?'<th>Type</th>':''}</tr></thead><tbody>${p.codes.map(c=>`<tr><td>${esc(c[0])}</td>${sz?`<td>${esc(c[1]||'')}</td>`:''}${ty?`<td>${esc(c[2]||'')}</td>`:''}</tr>`).join('')}</tbody></table>`:''}
+${p.specs.length?`<dl class="specs">${p.specs.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`:''}
+<p class="go"><a class="btn" href="#contact-item-${esc(p.id)}">Ask for a price</a></p><p class="cap3">${p.codes.length?'Picture, name and codes':'Picture and name'}: Dolphin Surgical Co. catalogue.</p></div></div>`);
+const more=Array.from({length:Math.min(5,l.length-1)},(_,k)=>l[(i+1+k)%l.length]);$('#kin').hidden=!more.length;
+put('#kin',`<div class="head"><h2>More in ${esc(p.cat.replace(/^(?!ICU|NICU)./,c=>c.toLowerCase()))}</h2><a href="${cat}">See all ${l.length}</a></div><div class="grid" style="--ar:${p.range==='instruments'?'4/5':p.range==='laparoscopy'?'4/3':1}">${more.map(card).join('')}</div>`)};
 
 /* ---------- Manufacturing ---------- */
 put('#plants',PL.map(p=>`<div class="plant"><h3>${p[0]}</h3><span>${p[1]}</span><p style="margin-top:10px">${p[2]}</p><b>${p[3][0]}</b><span class="unit">${p[3][1]}</span><b>${p[4]}</b><span>people</span></div>`).join(''));
@@ -321,7 +401,7 @@ put('#checks',C.map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join(''));
 put('#dry-t',F.map(p=>`<tr><td>${p[0]}</td><td>${minus(p[1])} °C</td></tr>`).join(''));
 const dry=$('#dry'),draw=()=>{const W=dry.clientWidth;if(!W)return;const H=W<560?280:350,l=48,r=16,t=58,b=34,X=h=>l+h/44*(W-l-r),Yy=c=>t+(30-c)/80*(H-t-b);
 dry.setAttribute('viewBox',`0 0 ${W} ${H}`);dry.style.height=H+'px';
-dry.innerHTML=PH.map((p,i)=>`<rect x="${X(p[1])}" y="8" width="${X(p[2])-X(p[1])-2}" height="${H-b-8}" fill="#fff" opacity="${i%2?.04:.1}"/>`+p[0].split(' ').map((w,k)=>`<text x="${X(p[1])+(W<560?4:8)}" y="${28+k*17}" font-weight="600">${w}</text>`).join('')).join('')
+dry.innerHTML=PH.map((p,i)=>`<rect x="${X(p[1])}" y="8" width="${X(p[2])-X(p[1])-2}" height="${H-b-8}" fill="${i%2?'#fafbfa':'#f1f4f3'}"/>`+p[0].split(' ').map((w,k)=>`<text x="${X(p[1])+(W<560?4:10)}" y="${30+k*17}" font-weight="500">${w}</text>`).join('')).join('')
 +[25,0,-25,-50].map(c=>`<path class="g" d="M${l} ${Yy(c)}H${W-r}"/><text x="${l-8}" y="${Yy(c)+5}" text-anchor="end">${minus(c)}°</text>`).join('')+[0,8,16,24,32,40].map(h=>`<text x="${X(h)}" y="${H-10}" text-anchor="middle">${h} h</text>`).join('')
 +`<path class="ln" d="M${F.map(p=>X(p[0])+' '+Yy(p[1])).join('L')}"/><g id="dot" visibility="hidden"><path class="x" d="M0 ${t}V${H-b}"/><circle r="6"/></g>`;
 dry.onpointermove=e=>{const x=e.clientX-dry.getBoundingClientRect().left,h=Math.round(Math.max(0,Math.min(44,(x-l)/(W-l-r)*44))),k=Math.max(1,F.findIndex(p=>p[0]>=h)),a=F[k-1],z=F[k],c=a[1]+(z[1]-a[1])*(h-a[0])/(z[0]-a[0]);
@@ -332,12 +412,12 @@ const ro=new ResizeObserver(draw);ro.observe(dry);
 /* ---------- Research ---------- */
 const step=i=>{$('#bag').dataset.s=i;$('#step-t').textContent=STEPS[i][1];$$('#steps button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 chips('#steps',STEPS.map(s=>s[0]),0,step);step(0);
-put('#pipe',R.map(r=>`<li><span class="nm">${cap(r[1])}${r[0]}</span><span class="track" aria-hidden="true">${ST.map((s,i)=>`<i class="${i<r[2]?'on':''}"></i>`).join('')}</span><span>${ST[r[2]-1]}</span></li>`).join(''));
+put('#pipe',R.map(r=>`<li><b>${r[0]}</b><span class="track" aria-hidden="true">${ST.map((s,i)=>`<i class="${i<r[2]?'on':''}"></i>`).join('')}</span><span>${ST[r[2]-1]}</span></li>`).join(''));
 
 /* ---------- Investors ---------- */
 const top=Math.max(...Y.map(y=>y[1])),pct=(a,b)=>((a/b-1)*100).toFixed(1)+'%';
 put('#cols',Y.map((y,i)=>`<div data-tip="${y[0]}: ₹${y[1]} crore${i?', up '+pct(y[1],Y[i-1][1]):''}"><span>${y[1]}</span><i style="height:${y[1]/top*250}px"></i></div>`).join(''));put('#yrs',Y.map(y=>`<span>${y[0]}</span>`).join(''));
-put('#split',SPLIT.map((v,i)=>`<div class="hb" data-tip="${D[SPLITD[i]][0]}: about ₹${Math.round(v/100*742)} crore"><span>${D[SPLITD[i]][0]}</span><div><i style="width:calc((100% - 52px)*${v/34})"></i>${v}%</div></div>`).join(''));
+put('#split',SPLIT.map((v,i)=>`<div class="hb" data-tip="${D[SPLITD[i]][0]}: ${v}% of medicine sales"><span>${D[SPLITD[i]][0]}</span><div><i style="width:calc((100% - 52px)*${v/34})"></i>${v}%</div></div>`).join(''));
 put('#qtr',Q.map(q=>`<tr><td>${q[0]}</td><td class="num">${q[1]}</td><td class="num">${pct(q[1],q[2])}</td><td class="num">${q[3].toFixed(1)}%</td></tr>`).join(''));
 put('#cal',CAL.map(c=>`<li><time datetime="${c[0]}">${day(c[0])}</time><span>${c[1]}</span></li>`).join(''));
 
@@ -350,17 +430,20 @@ const jobs=p=>{chips('#j-places',places,p,jobs);put('#j-list',J.map((j,i)=>[j,i]
 const type=$('#c-type'),msg=$('#c-msg');let auto='';
 type.innerHTML=Object.keys(TYPES).map(t=>`<option>${t}</option>`).join('');
 const warn=()=>$('#c-warn').hidden=type.value!=='Adverse event';type.onchange=warn;
-const prefill=a=>{const t=Object.keys(TYPES).find(x=>slug(x)===a),p=P.find(x=>slug(x[0])===a),j=a.startsWith('job-')&&J[+a.slice(4)];let m='';
-if(t)type.value=t;else if(p){type.value='Product enquiry';m=`I would like to know more about ${p[0]} (${p[3]}).`}else if(j){type.value='Careers';m=`I am applying for ${j[0]} in ${j[2]}.`}else return;
+const prefill=a=>{const t=Object.keys(TYPES).find(x=>slug(x)===a),g=a.startsWith('item-')&&ID.get(a.slice(5)),p=P.find(x=>slug(x[0])===a),j=a.startsWith('job-')&&J[+a.slice(4)];let m='';
+if(t)type.value=t;else if(g){type.value='Product enquiry';m=`Please send me a price.\n\nProduct: ${g.name}${g.note?` (${g.note})`:''}\n${g.codes.length?`Code: ${g.codes.length===1?g.codes[0][0]:''}\n`:''}Quantity: `}else if(p){type.value='Product enquiry';m=`I would like to know more about ${p[0]} (${p[3]}).`}else if(j){type.value='Careers';m=`I am applying for ${j[0]} in ${j[2]}.`}else return;
 if(!msg.value||msg.value===auto){msg.value=m;auto=m}warn()};
 $('#form').onsubmit=e=>{e.preventDefault();const bad=['c-name','c-email','c-msg'].filter(i=>{const f=$('#'+i),b=!f.value.trim()||(i==='c-email'&&!/^\S+@\S+\.\S+$/.test(f.value.trim()));f.setAttribute('aria-invalid',b);return b});
 if(bad.length){$('#c-done').textContent='Add your '+bad.map(b=>({'c-name':'name','c-email':'email address','c-msg':'message'})[b]).join(', ').replace(/, ([^,]*)$/,' and $1')+' to send this.';$('#'+bad[0]).focus();return}
 const team=TYPES[type.value],who=$('#c-name').value.trim();e.target.reset();auto='';warn();$('#c-done').textContent=`Thanks, ${who}. This is a demo, so nothing was sent. On a live site it would go to ${team}.`};
 
 /* ---------- Search ---------- */
-const box=$('#finder'),IX=[...P.map(p=>[p[0],p[1]+', '+D[p[4]][0],'products-'+slug(p[0])]),...N.map(x=>[x[2],'News, '+day(x[0]),'news-'+slug(x[2])]),...J.map((j,i)=>[j[0],'Job in '+j[2],'careers-'+slug(j[2])]),...[...$$('#nav a')].map(a=>[a.textContent,'Page',a.hash.slice(1)])];
-const seek=()=>{const q=$('#s-q').value.trim().toLowerCase(),r=(q?IX.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q)):IX.slice(-8)).slice(0,8);put('#s-list',r.map(x=>`<li><a href="#${x[2]}">${x[0]}<small>${x[1]}</small></a></li>`).join(''));$('#s-none').hidden=r.length>0};
-$('#find').onclick=()=>{$('#s-q').value='';seek();box.showModal();$('#s-q').focus()};$('#s-q').oninput=seek;$('#s-x').onclick=()=>box.close();box.onclick=e=>{if(e.target===box||e.target.closest('a'))box.close()};
+const box=$('#finder'),NAV=$$('#nav a').map(a=>[a.textContent,'Page',a.hash]);
+const IX=[...RANGES.map(r=>[r[1],many(total(r[0]),unit(r[0])),'#products-'+r[0]]),...P.map(p=>[p[0],p[1]+', '+D[p[4]][0],'#products-medicines-'+slug(D[p[4]][0])]),...N.map(x=>[x[2],'News, '+day(x[0]),'#news-'+slug(x[2])]),...J.map(j=>[j[0],'Job in '+j[2],'#careers-'+slug(j[2])]),...NAV];
+const seek=()=>{const s=$('#s-q').value.trim(),w=words(s),t=s?IX.filter(x=>w.every(y=>norm(x[0]+' '+x[1]).includes(y))):NAV,g=s?find(s):[],a=t.slice(0,g.length?3:8),b=g.slice(0,7-a.length);
+put('#s-list',[...a.map(x=>`<li><a href="${x[2]}"><span>${esc(x[0])}<small>${esc(x[1])}</small></span></a></li>`),...b.map(p=>`<li><a class="t" href="#item-${esc(p.id)}">${p.img?`<img src="img/${esc(p.img)}" alt="">`:''}<span>${esc(p.name)}<small>${esc(p.note||p.cat)}</small></span></a></li>`),...(g.length>b.length?[`<li><a href="#products" data-q><span>See all ${g.length} products for “${esc(s)}”</span></a></li>`]:[])].join(''));$('#s-none').hidden=a.length+b.length>0};
+$('#find').onclick=()=>{$('#s-q').value='';seek();box.showModal();$('#s-q').focus()};$('#s-q').oninput=seek;$('#s-x').onclick=()=>box.close();
+box.onclick=e=>{const a=e.target.closest('a');if(a?.hasAttribute('data-q')){ask=$('#s-q').value;if(location.hash==='#products'){e.preventDefault();link=true;route()}}if(a||e.target===box)box.close()};
 $('#s-q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#s-list a')?.click()}if(e.key==='Escape'){e.preventDefault();box.close()}};
 
 /* ---------- Tooltips, menu, routing ---------- */
@@ -368,12 +451,22 @@ const tip=$('#tip'),show=(t,x,y)=>{tip.textContent=t;tip.hidden=false;tip.style.
 document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');if(t)show(t.dataset.tip,e.clientX,e.clientY);else if(!e.target.closest?.('#dry'))tip.hidden=true});
 const menu=o=>{$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o)};
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));$('#nav').onclick=()=>menu(false);$('#skip').onclick=()=>$('#main').focus();
-const views=$$('[data-view]');
-const route=()=>{const h=location.hash.slice(1)||'home',i=h.indexOf('-'),v=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1),el=views.find(e=>e.dataset.view===v)||views[0];
-views.forEach(e=>e.hidden=e!==el);$$('#nav a').forEach(x=>x.hash==='#'+el.dataset.view?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
-if(v==='products'){clear();const k=D.findIndex(d=>slug(d[0])===a),p=P.find(x=>slug(x[0])===a);if(k>=0)div=k;else if(p)$('#p-q').value=p[0];list()}
-if(v==='news')news(0,a);if(v==='careers')jobs(Math.max(0,places.findIndex(p=>slug(p)===a)));if(v==='contact'){$('#c-done').textContent='';prefill(a)}
-menu(false);tip.hidden=true;draw();scrollTo(0,0);const art=v==='news'&&a&&$(`[data-a="${CSS.escape(a)}"]`);if(art)scrollTo(0,art.getBoundingClientRect().top+scrollY-90)};
+// Going back to a product list puts it as it was: the search words, the cards shown and the place on the page.
+const views=$$('[data-view]'),SEEN=new Map();let last=null,link=false,ask='';
+try{history.scrollRestoration='manual'}catch{}
+const mark=()=>{if(last!==null&&last===location.hash)SEEN.set(last,{y:scrollY,n:SH.n,q:q.value})};
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a&&a.hash!==location.hash){mark();link=!a.hasAttribute('data-back')}},true);
+addEventListener('scroll',mark,{passive:true});
+const route=()=>{const h=location.hash.slice(1)||'home',i=h.indexOf('-');let v=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1);const back=!link&&SEEN.get(location.hash);link=false;
+const p=v==='item'&&ID.get(a);if(v==='item'&&!p){v='products';a=''}
+const el=views.find(e=>e.dataset.view===v)||views[0],on=p?'products':el.dataset.view;
+views.forEach(e=>e.hidden=e!==el);$$('#nav a').forEach(x=>x.hash==='#'+on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+if(v==='products'){let r=RANGES.find(x=>a===x[0]||a.startsWith(x[0]+'-')),c=r?a.slice(r[0].length+1):'';
+if(!r&&a){const d=D.find((d,k)=>slug(d[0])===a||P.some(x=>x[4]===k&&slug(x[0])===a));if(d){r=RANGES[3];c=slug(d[0])}}
+Object.assign(SH,{r:r?r[0]:'',c,n:back?back.n:STEP});q.value=ask||(back?back.q:'');ask='';form.value='';stock()}
+if(p)item(p);if(v==='news')news(0,a);if(v==='careers')jobs(Math.max(0,places.findIndex(p=>slug(p)===a)));if(v==='contact'){$('#c-done').textContent='';prefill(a)}
+menu(false);tip.hidden=true;draw();scrollTo(0,back?back.y:0);const art=v==='news'&&a&&$(`[data-a="${CSS.escape(a)}"]`);if(art)scrollTo(0,art.getBoundingClientRect().top+scrollY-90);
+const h1=$('h1',el);document.title=el===views[0]?'Medicine House':`${h1.textContent} | Medicine House`;if(last!==null)$('#main').focus({preventScroll:true});last=location.hash};
 addEventListener('hashchange',route);route();
 }
 </script>
